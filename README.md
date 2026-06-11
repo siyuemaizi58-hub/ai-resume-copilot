@@ -16,6 +16,12 @@
   <img src="https://img.shields.io/badge/license-MIT-green" />
 </p>
 
+<p align="center">
+  <a href="https://frontend-romance-s-projects.vercel.app"><img src="https://img.shields.io/badge/🟢_Live_Demo-Vercel-black?logo=vercel&labelColor=000000" alt="Vercel Demo" /></a>
+  <a href="https://ai-resume-copilot-1wfd.onrender.com/docs"><img src="https://img.shields.io/badge/🔵_API_Docs-Render-46E3B7?logo=fastapi&labelColor=000000" alt="API Docs" /></a>
+  <a href="https://ai-resume-copilot-1wfd.onrender.com/api/health"><img src="https://img.shields.io/badge/🟡_Health-Render-46E3B7?logo=render&labelColor=000000" alt="Health Check" /></a>
+</p>
+
 ---
 
 ## ✨ Features
@@ -196,6 +202,16 @@ ai-resume-copilot/
 - ✅ `.env.example` templates provided for safe onboarding
 - ✅ CORS restricted to localhost in development
 - ✅ SQLite database files excluded from version control
+
+## 🚢 Deployment
+
+| Layer | Platform | URL |
+|-------|----------|-----|
+| **Frontend** | Vercel (Hobby, hkg1) | [frontend-romance-s-projects.vercel.app](https://frontend-romance-s-projects.vercel.app) |
+| **Backend** | Render (Free, Docker) | [ai-resume-copilot-1wfd.onrender.com](https://ai-resume-copilot-1wfd.onrender.com) |
+| **API Docs** | Render (Swagger) | [ai-resume-copilot-1wfd.onrender.com/docs](https://ai-resume-copilot-1wfd.onrender.com/docs) |
+
+> ⚠️ **国内访问提示**：Vercel/Render 免费域名在国内可能不稳定或被屏蔽。如需国内访问，建议绑定自定义域名或部署到国内云平台。
 
 ## 📄 License
 
