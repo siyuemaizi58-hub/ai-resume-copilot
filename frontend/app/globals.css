@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Base ===== */
+:root {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #111111;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-tertiary: #71717A;
+  --brand: #4F46E5;
+  --brand-glow: rgba(79, 70, 229, 0.4);
+  --accent: #06B6D4;
+  --accent-glow: rgba(6, 182, 212, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== Glass Components ===== */
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300;
+  }
+  .glass-hover:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-default);
+    box-shadow: 0 0 30px rgba(79, 70, 229, 0.08);
+  }
+
+  .glass-input {
+    @apply transition-all duration-200;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: var(--text-primary);
+    outline: none;
+  }
+  .glass-input:focus {
+    border-color: rgba(79, 70, 229, 0.5);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .glass-input::placeholder {
+    color: var(--text-tertiary);
+  }
+
+  .btn-primary {
+    @apply transition-all duration-200 font-medium;
+    background: linear-gradient(135deg, #4F46E5, #6366F1);
+    color: white;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #4338CA, #4F46E5);
+    box-shadow: 0 0 30px rgba(79, 70, 229, 0.3);
+    transform: translateY(-1px);
+  }
+  .btn-primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-glass {
+    @apply transition-all duration-200 font-medium;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .btn-glass:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .tag {
+    @apply text-xs font-medium px-2.5 py-1 rounded-full;
+    background: rgba(79, 70, 229, 0.15);
+    color: #A5B4FC;
+    border: 1px solid rgba(79, 70, 229, 0.2);
+  }
+
+  .glow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4F46E5;
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.6), 0 0 20px rgba(79, 70, 229, 0.3);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #A5B4FC, #67E8F9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.4), rgba(6, 182, 212, 0.2));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gradient-border:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ===== Markdown Resume ===== */
+.prose-resume h1 {
+  @apply text-2xl font-bold mb-4;
+  color: var(--text-primary);
+}
+.prose-resume h2 {
+  @apply text-xl font-semibold mb-3 mt-6;
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.5rem;
+}
+.prose-resume h3 {
+  @apply text-lg font-medium mb-2 mt-4;
+  color: var(--text-secondary);
+}
+.prose-resume ul {
+  @apply list-disc pl-5 mb-3;
+}
+.prose-resume li {
+  @apply mb-1;
+  color: var(--text-secondary);
+}
+.prose-resume p {
+  @apply mb-3 leading-relaxed;
+  color: var(--text-secondary);
+}
+.prose-resume strong {
+  @apply font-semibold;
+  color: var(--text-primary);
+}
+.prose-resume code {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.875em;
+}
+
+/* ===== Ambient Background ===== */
+.ambient-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ===== Shimmer ===== */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.shimmer {
+  animation: shimmer 2s infinite;
+}
