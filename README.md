@@ -189,11 +189,29 @@ ai-resume-copilot/
 
 ## 📸 Screenshots
 
-<p align="center">
-  <b>Landing Page</b> — Hero section with orbital rings · typing animation · glass cards · stats bar<br/><br/>
-  <b>AI Career Advisor</b> — Global floating chat widget · quick prompts · typing animation · DeepSeek-V3 powered<br/><br/>
-  <b>Resume Page</b> — PDF/Word upload · step-based flow · glass morphism forms · AI generation with STAR optimization
-</p>
+### Landing Page
+![Landing Page](screenshots/landing-page.png)
+*Hero section with orbital rings · typing animation · glass cards · stats bar*
+
+### JD Analysis
+![JD Analysis](screenshots/jd-analysis.png)
+*AI extracts job title, tech stack, required/bonus skills, and keywords*
+
+### Resume Generation
+![Resume](screenshots/resume.png)
+*PDF/Word upload · step-based flow · glass morphism forms · AI generation with STAR optimization*
+
+### Match Analysis
+![Match Analysis](screenshots/match.png)
+*Multi-dimensional comparison · quantified match score · advantage/missing skills*
+
+### Mock Interview
+![Mock Interview](screenshots/interview.png)
+*AI interviewer generates tech questions, project deep-dives, and follow-ups with answer hints*
+
+### API Docs (Swagger)
+![API Docs](screenshots/api-docs.png)
+*Interactive API documentation — test all 14 endpoints directly in browser*
 
 ## 🛡️ Security
 
