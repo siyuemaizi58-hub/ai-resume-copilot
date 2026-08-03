@@ -1,0 +1,2185 @@
+[
+  {
+    "category": "JavaScript",
+    "question": "什么是闭包？它有什么应用场景？",
+    "answer": "闭包（Closure）是指一个函数能够访问其外部作用域中变量的能力，即使外部函数已经执行完毕。\n\n原理：当内部函数被返回或传递到外部时，它会保留对其词法作用域中变量的引用，这些变量不会被垃圾回收。\n\n应用场景：\n1. 数据私有化：创建私有变量\n2. 函数工厂：生成带预设参数的函数\n3. 模块模式：IIFE隐藏内部实现\n4. 防抖/节流：保存定时器引用\n5. 循环中的异步问题",
+    "tags": [
+      "闭包",
+      "作用域",
+      "高阶函数"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "解释JavaScript的原型链和原型继承",
+    "answer": "每个JS对象都有一个内部属性[[Prototype]]指向它的原型对象，原型对象也有自己的原型，形成原型链。\n\n关键概念：\n- prototype属性：函数独有，作为该函数创建的实例的原型\n- __proto__：每个对象的原型引用\n- 属性查找会沿原型链向上查找直到null\n\n原型继承：通过将子类的prototype指向父类实例来实现继承。ES6的class extends是语法糖，底层仍是原型继承。",
+    "tags": [
+      "原型链",
+      "prototype",
+      "继承"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "Event Loop事件循环是什么？宏任务和微任务的区别？",
+    "answer": "Event Loop是JS的异步执行机制，让单线程的JS能非阻塞地处理异步操作。\n\n执行顺序：\n1. 执行同步代码（调用栈）\n2. 调用栈清空后，清空微任务队列\n3. 取一个宏任务执行\n4. 重复步骤2-3\n\n宏任务：setTimeout、setInterval、I/O、UI渲染\n微任务：Promise.then/catch/finally、async/await（await之后）、MutationObserver\n\n关键规则：每个宏任务执行完毕后，必须清空所有微任务，才会执行下一个宏任务。",
+    "tags": [
+      "Event Loop",
+      "事件循环",
+      "宏任务",
+      "微任务",
+      "异步"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "Promise的原理是什么？",
+    "answer": "Promise是ES6引入的异步编程方案，有三种状态：pending -> fulfilled或rejected，状态一旦改变不可逆。\n\n核心机制：\n1. 构造函数接收executor(resolve, reject)\n2. then方法返回新Promise，实现链式调用\n3. 回调通过微任务队列异步执行\n\n静态方法：\n- Promise.all()：全部成功才成功\n- Promise.allSettled()：等全部完成\n- Promise.race()：第一个完成的决定结果\n- Promise.any()：第一个成功的决定结果",
+    "tags": [
+      "Promise",
+      "异步",
+      "then",
+      "async"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "防抖Debounce和节流Throttle的区别及实现",
+    "answer": "两者都是优化高频事件性能的技术。\n\n防抖Debounce：事件触发n秒后才执行回调，如果n秒内再次触发则重新计时。\n- 场景：搜索框输入、窗口resize、表单验证\n- 效果：连续触发只执行最后一次\n\n节流Throttle：规定n秒内只执行一次回调。\n- 场景：滚动加载、按钮防重复提交、鼠标移动\n- 效果：按固定频率执行\n\n核心区别：防抖是等你停下来再做，节流是按固定节奏做。",
+    "tags": [
+      "防抖",
+      "节流",
+      "性能优化",
+      "debounce",
+      "throttle"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "this指向的四种绑定规则？箭头函数的this特点？",
+    "answer": "四种绑定规则（优先级从高到低）：\n1. new绑定：new Fn()时this指向新创建的对象\n2. 显式绑定：call、apply、bind显式指定this\n3. 隐式绑定：obj.fn()时this指向obj\n4. 默认绑定：严格模式下undefined，非严格window/global\n\n箭头函数的this：\n- 没有自己的this，继承定义时外层作用域的this\n- call、apply、bind无法改变箭头函数的this\n- 不能用作构造函数\n- 适合在回调中使用",
+    "tags": [
+      "this",
+      "箭头函数",
+      "call",
+      "apply",
+      "bind"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "浅拷贝和深拷贝的区别？如何实现深拷贝？",
+    "answer": "浅拷贝：只复制对象第一层属性，嵌套对象仍共享引用。方法：Object.assign、展开运算符、数组slice/concat\n\n深拷贝：完全复制所有层级，新旧对象互不影响。\n\n实现方式：\n1. JSON.parse(JSON.stringify(obj))：最简单，但不能处理函数、undefined、Symbol、循环引用\n2. structuredClone()：浏览器原生API，支持循环引用\n3. 手写递归：需处理数组、对象、Date、RegExp、Map、Set、循环引用(WeakMap)",
+    "tags": [
+      "浅拷贝",
+      "深拷贝",
+      "引用类型",
+      "immutable"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "var、let、const的区别？",
+    "answer": "| 特性 | var | let | const |\n|------|-----|-----|-------|\n| 作用域 | 函数作用域 | 块级作用域 | 块级作用域 |\n| 变量提升 | 提升并初始化为undefined | 提升但不初始化(TDZ) | 提升但不初始化(TDZ) |\n| 重复声明 | 允许 | 不允许 | 不允许 |\n| 可重新赋值 | 是 | 是 | 否 |\n| 必须初始化 | 否 | 否 | 是 |\n\nTDZ暂时性死区：在声明前使用let/const声明的变量会抛出ReferenceError。最佳实践：默认使用const，需重新赋值用let，避免var。",
+    "tags": [
+      "var",
+      "let",
+      "const",
+      "作用域",
+      "TDZ"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "什么是事件委托Event Delegation？",
+    "answer": "事件委托利用事件冒泡机制，将子元素的事件监听器绑定在父元素上，通过事件对象的target属性判断实际触发元素。\n\n优点：\n1. 减少内存消耗：只需一个监听器\n2. 动态元素支持：新增子元素自动拥有事件处理\n3. 代码简洁\n\n注意事项：focus、blur、scroll等事件不冒泡，需用focusin/focusout替代。",
+    "tags": [
+      "事件委托",
+      "事件冒泡",
+      "性能优化"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "call、apply、bind的区别？",
+    "answer": "三者都可改变函数执行时的this指向。\n\n| 方法 | 调用方式 | 参数传递 | 返回值 |\n|------|---------|----------|--------|\n| call | 立即执行 | 逐个传递 | 函数返回值 |\n| apply | 立即执行 | 数组传递 | 函数返回值 |\n| bind | 返回新函数 | 逐个传递(可柯里化) | 新函数 |\n\n手写call思路：将函数临时挂载到context上 -> 执行 -> 删除 -> 返回结果。",
+    "tags": [
+      "call",
+      "apply",
+      "bind",
+      "this"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "JS中的数据类型有哪些？如何判断类型？",
+    "answer": "基本类型7种：number、string、boolean、undefined、null、symbol、bigint\n引用类型：Object（包括Array、Function、Date、RegExp等）\n\n类型判断方法：\n1. typeof：判断基本类型（null返回object是历史bug）\n2. instanceof：检测原型链\n3. Object.prototype.toString.call()：最准确\n4. Array.isArray()：判断数组",
+    "tags": [
+      "数据类型",
+      "typeof",
+      "instanceof",
+      "类型判断"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "ES6有哪些常用新特性？",
+    "answer": "常用ES6+新特性：\n1. let/const：块级作用域\n2. 箭头函数：简洁语法，不绑定this\n3. 模板字符串\n4. 解构赋值\n5. 展开运算符\n6. 默认参数\n7. Promise：异步编程\n8. class：语法糖\n9. 模块化：import/export\n10. Map/Set/WeakMap\n11. Symbol\n12. 可选链(ES2020)\n13. 空值合并(ES2020)",
+    "tags": [
+      "ES6",
+      "新特性",
+      "语法"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "React",
+    "question": "React虚拟DOM的原理是什么？",
+    "answer": "虚拟DOM是用JS对象模拟真实DOM树的轻量级表示。\n\n工作流程：\n1. 组件状态变化 -> 生成新虚拟DOM树\n2. Diff算法：新旧虚拟DOM对比找出差异\n3. Reconciliation协调：只将差异更新到真实DOM\n\n为什么高效：\n- 真实DOM操作昂贵（重排重绘）\n- 虚拟DOM在JS层批量计算变更，最小化真实DOM操作\n- 批量更新：多次setState合并为一次DOM更新\n\n关键不是更快而是更可控：虚拟DOM提供了声明式编程模型。\n\nDiff算法优化：同层比较O(n)、key属性识别节点移动、不同类型组件直接替换。",
+    "tags": [
+      "虚拟DOM",
+      "Diff",
+      "Reconciliation",
+      "性能"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "React",
+    "question": "React Hooks的原理和使用规则",
+    "answer": "Hooks让函数组件也能使用状态和生命周期特性。\n\n常用Hooks：\n- useState：状态管理\n- useEffect：副作用处理\n- useRef：持久化可变引用\n- useMemo/useCallback：性能优化\n- useContext：消费Context\n- useReducer：复杂状态逻辑\n\n原理：React通过Fiber节点上的链表存储Hooks状态，按调用顺序一一对应。因此Hooks必须在函数顶层调用，不能放条件/循环中。\n\n使用规则：\n1. 只在函数组件或自定义Hook中使用\n2. 不要在循环/条件/嵌套函数中调用\n3. 自定义Hook以use开头",
+    "tags": [
+      "Hooks",
+      "useState",
+      "useEffect",
+      "Fiber"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "React",
+    "question": "useEffect的依赖数组有哪些注意事项？",
+    "answer": "useEffect(setup, dependencies?)的依赖数组控制effect重新执行时机。\n\n三种情况：\n- 不传：每次渲染后都执行\n- 空数组[]：只在挂载时执行一次\n- 有依赖[a,b]：依赖变化时执行\n\n常见问题：\n1. 闭包陷阱：effect中的state是渲染时的快照值\n2. 遗漏依赖：使用外部变量但未声明在依赖数组中\n3. 对象/函数依赖：引用类型每次渲染都是新值导致死循环，用useMemo/useCallback稳定引用\n4. React 18严格模式双重执行\n\n最佳实践：始终声明所有外部依赖，使用ESLint规则exhaustive-deps。",
+    "tags": [
+      "useEffect",
+      "依赖数组",
+      "闭包陷阱"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "React",
+    "question": "React性能优化有哪些常用手段？",
+    "answer": "组件层面：\n1. React.memo：避免props不变时的重渲染\n2. useMemo：缓存计算结果\n3. useCallback：缓存函数引用\n\n状态管理：\n4. 状态下放：将状态放在使用它的最小组件中\n5. 合理拆分组件：减少重渲染范围\n6. Context拆分：不同Context存不同数据\n\n代码层面：\n7. 懒加载：React.lazy()+Suspense\n8. 虚拟列表：react-window/react-virtuoso\n9. 不可变数据：配合memo浅比较\n10. 稳定的key属性\n\nReact 18：useTransition/useDeferredValue处理非紧急更新。",
+    "tags": [
+      "性能优化",
+      "memo",
+      "useMemo",
+      "useCallback",
+      "懒加载"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "React",
+    "question": "受控组件和非受控组件的区别？",
+    "answer": "受控组件：表单数据由React state管理，通过onChange更新state。\n- 优点：实时验证、统一数据源、便于UI联动\n- 缺点：每次输入触发渲染\n\n非受控组件：表单数据由DOM管理，通过ref获取值。\n- 优点：性能好，适合简单场景和文件上传\n- 缺点：难以实时验证和联动\n\n选择建议：大多数情况优先受控组件；简单表单或与第三方DOM库集成可用非受控。",
+    "tags": [
+      "受控组件",
+      "非受控组件",
+      "表单",
+      "ref"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "React",
+    "question": "React状态管理方案对比：Context vs Redux vs Zustand",
+    "answer": "| 方案 | 适用场景 | 优点 | 缺点 |\n|------|---------|------|------|\n| Context | 简单全局状态 | 内置简单 | 过多Consumer重渲染 |\n| Redux | 大型复杂状态 | 可预测、中间件、DevTools | 样板代码多(RTK已改善) |\n| Zustand | 中小型应用 | 极简API、无Provider、性能好 | 生态不如Redux |\n\n建议：简单场景->Context+useReducer；中型->Zustand或RTK；大型企业->RTK+RTK Query；服务端状态优先React Query/SWR。",
+    "tags": [
+      "状态管理",
+      "Redux",
+      "Zustand",
+      "Context"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "React",
+    "question": "React Router的Hash和History模式区别",
+    "answer": "Hash模式(HashRouter)：\n- URL形式：example.com/#/user/123\n- #后内容不发送到服务器\n- 兼容性好，不需服务器配置\n\nHistory模式(BrowserRouter)：\n- URL形式：example.com/user/123\n- 使用HTML5 History API\n- URL美观，SEO友好\n- 需要服务器配置：所有路由返回index.html\n\nNginx配置：try_files $uri $uri/ /index.html;\n\n生产环境推荐History模式。",
+    "tags": [
+      "React Router",
+      "路由",
+      "Hash",
+      "History"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "React",
+    "question": "React中key属性的作用？为什么不能用index作为key？",
+    "answer": "key帮助React识别哪些元素发生了变化（增/删/改/移动），是虚拟DOM Diff算法的关键。\n\n作用：同一层级节点通过key建立身份标识，React根据key判断复用还是重建。\n\n为什么不用index：\n- 列表顺序变化时（排序/过滤/插入头部），index对应的元素内容变了但key没变\n- React会错误地复用DOM节点，导致状态错乱\n- 导致不必要的DOM更新\n\n最佳实践：使用数据唯一ID作为key，仅在列表不会重排序/过滤/头部增删时才考虑index。",
+    "tags": [
+      "key",
+      "Diff",
+      "列表渲染",
+      "性能"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "React",
+    "question": "什么是高阶组件HOC？和Render Props的区别？",
+    "answer": "高阶组件HOC：一个函数接收一个组件返回一个新组件，用于复用组件逻辑。\n\nRender Props：通过一个返回React元素的prop来共享代码。\n\n对比：\n| HOC | Render Props |\n|-----|-------------|\n| 组件外部包裹 | 组件内部控制渲染 |\n| props可能冲突 | 更灵活无冲突 |\n| 静态组合 | 动态组合 |\n\n现在优先使用Hooks：自定义Hook在大多数场景可替代HOC和Render Props。",
+    "tags": [
+      "HOC",
+      "高阶组件",
+      "Render Props",
+      "逻辑复用"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "React",
+    "question": "React 18有哪些重要新特性？",
+    "answer": "1. Concurrent Mode并发模式：渲染可中断，优先处理紧急更新\n2. Automatic Batching：默认批量更新（Promise/setTimeout中也批量）\n3. Transitions：useTransition/startTransition标记非紧急更新\n4. Suspense改进：支持SSR和并发模式\n5. useDeferredValue：延迟更新非关键值\n6. useId：生成唯一ID，避免SSR水合不匹配\n7. useSyncExternalStore：安全订阅外部store\n8. useInsertionEffect：CSS-in-JS库专用\n9. createRoot：新的渲染API\n10. Strict Mode双重渲染：帮助发现副作用问题",
+    "tags": [
+      "React 18",
+      "Concurrent",
+      "Suspense",
+      "新特性"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "CSS",
+    "question": "Flexbox布局的核心属性和常用场景",
+    "answer": "Flexbox是一维布局系统，处理主轴和交叉轴上的排列。\n\n容器属性（父元素）：display:flex开启、flex-direction主轴方向、justify-content主轴对齐、align-items交叉轴对齐、flex-wrap换行、gap间距。\n\n项目属性（子元素）：flex简写、align-self单独对齐、order排序。\n\n常用场景：导航栏两端对齐、居中布局、卡片列表、等高列布局。",
+    "tags": [
+      "Flexbox",
+      "布局",
+      "flex",
+      "居中"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "CSS",
+    "question": "CSS Grid和Flexbox的区别及使用场景",
+    "answer": "Flexbox：一维布局，处理行或列上的内容排列。\nGrid：二维布局，同时控制行和列。\n\nGrid核心属性：grid-template-columns/rows定义轨道、gap间距、grid-area命名区域、fr单位按比例分配、repeat()/minmax()简化。\n\n使用场景：Flexbox适合导航栏、卡片列表、表单行；Grid适合整体页面布局、仪表盘、图片画廊。两者可组合使用。",
+    "tags": [
+      "Grid",
+      "Flexbox",
+      "布局",
+      "二维"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "CSS",
+    "question": "什么是BFC？如何创建？有什么作用？",
+    "answer": "BFC(Block Formatting Context)是CSS渲染的独立区域，内部元素布局不影响外部。\n\n创建方式：float不为none、position为absolute/fixed、display为inline-block/flex/grid/flow-root、overflow不为visible。\n\n作用：(1)清除浮动，父元素高度不塌陷；(2)防止margin重叠；(3)防止文字环绕。\n\n最佳实践：display:flow-root是最干净的创建方式，无副作用。",
+    "tags": [
+      "BFC",
+      "格式化上下文",
+      "浮动",
+      "margin"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "CSS",
+    "question": "CSS实现水平垂直居中的所有方案",
+    "answer": "1.Flexbox（推荐）：parent{display:flex;justify-content:center;align-items:center}\n2.Grid：parent{display:grid;place-items:center}\n3.绝对定位+transform（宽高不确定）：top:50%;left:50%;transform:translate(-50%,-50%)\n4.绝对定位+margin:auto（宽高确定）：top:0;right:0;bottom:0;left:0;margin:auto\n5.table-cell（老浏览器）：display:table-cell;vertical-align:middle;text-align:center\n首选Flex/Grid。",
+    "tags": [
+      "居中",
+      "垂直居中",
+      "水平居中"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "CSS",
+    "question": "CSS盒模型的两种模式",
+    "answer": "标准盒模型(content-box默认)：width=content宽度，实际宽度=width+padding+border+margin。\nIE盒模型(border-box)：width=content+padding+border，实际宽度=width+margin。\n几乎所有人都全局设置*{box-sizing:border-box}，因为设置宽度后padding/border不再溢出，布局更直观。",
+    "tags": [
+      "盒模型",
+      "box-sizing",
+      "border-box"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "CSS",
+    "question": "CSS层叠上下文是什么？z-index失效原因？",
+    "answer": "层叠上下文是HTML元素在z轴上的层级空间，内部独立计算。\n\n创建方式（除z-index+定位外）：opacity<1、transform不为none、filter不为none、isolation:isolate。\n\nz-index失效原因：(1)元素不是定位元素；(2)父元素创建新层叠上下文限制子元素范围；(3)不同层叠上下文之间子元素z-index再高也超不出父级上下文。",
+    "tags": [
+      "层叠上下文",
+      "z-index",
+      "层级"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "CSS",
+    "question": "rem和em的区别？移动端适配方案",
+    "answer": "em：相对于当前元素font-size（可能继承）。rem：相对于根元素html的font-size。\n\n移动端适配：(1)rem+动态设置根字体；(2)vw/vh视口单位；(3)媒体查询；(4)现代方案：Tailwind响应式、CSS Container Queries、clamp()流畅缩放。\n\nrem更好用，因为始终相对根元素，计算一致。",
+    "tags": [
+      "rem",
+      "em",
+      "移动端适配",
+      "响应式"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "CSS",
+    "question": "CSS选择器优先级的计算规则",
+    "answer": "优先级从高到低：!important(最高)>内联样式(1,0,0,0)>ID(0,1,0,0)>类/属性/伪类(0,0,1,0)>元素/伪元素(0,0,0,1)。权重相同后面覆盖前面。通配符*权重0。:where()优先级0。\n\n最佳实践：避免!important和ID选择器，使用BEM或CSS Modules降低冲突。",
+    "tags": [
+      "选择器",
+      "优先级",
+      "Specificity"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "网络",
+    "question": "HTTP缓存策略：强缓存和协商缓存",
+    "answer": "强缓存（不需请求服务器）：Cache-Control:max-age=3600(HTTP/1.1)、Expires(HTTP/1.0)、no-store完全不缓存、no-cache缓存但每次验证。\n\n协商缓存（需服务器验证）：Last-Modified/If-Modified-Since时间精度秒级；ETag/If-None-Match文件指纹更精确。\n\n流程：浏览器请求->检查强缓存(未过期直接用)->过期则发送If-None-Match->服务器返回304或200+新内容。\n\n最佳实践：HTML用no-cache及时更新；带hash的CSS/JS永久缓存immutable。",
+    "tags": [
+      "HTTP缓存",
+      "强缓存",
+      "协商缓存",
+      "ETag",
+      "Cache-Control"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "网络",
+    "question": "HTTPS握手过程（TLS 1.3）",
+    "answer": "TLS 1.3简化握手只需1-RTT：\n1.Client Hello：客户端发送加密套件、DH公钥\n2.Server Hello：服务端回复加密套件、DH公钥、证书、Finished\n3.Client Finished：客户端验证证书，发送Finished\n4.开始加密通信\n\nTLS 1.3改进：握手2-RTT减到1-RTT(支持0-RTT恢复)；移除RSA密钥交换/SHA-1/RC4等不安全算法；加密更多握手信息。\n\n证书验证过程：检查证书->验证CA签名->检查证书链->验证域名->检查有效期/吊销状态。",
+    "tags": [
+      "HTTPS",
+      "TLS",
+      "SSL",
+      "握手",
+      "证书"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "网络",
+    "question": "跨域问题及解决方案",
+    "answer": "浏览器同源策略（协议+域名+端口全相同）阻止跨域请求。\n\n解决方案：\n1.CORS（推荐）：服务器设置Access-Control-Allow-Origin等响应头。简单请求直接发；预检请求(Preflight)先OPTIONS验证。\n2.JSONP：利用script标签不跨域，只支持GET（已过时）\n3.代理服务器：开发环境dev server proxy\n4.Nginx反向代理：生产环境\n5.WebSocket不受同源策略限制\n6.postMessage：iframe/窗口间通信",
+    "tags": [
+      "跨域",
+      "CORS",
+      "JSONP",
+      "同源策略",
+      "代理"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "网络",
+    "question": "TCP三次握手和四次挥手",
+    "answer": "三次握手（建立连接）：\n1.客户端SYN=1,seq=x\n2.服务端SYN=1,ACK=1,seq=y,ack=x+1\n3.客户端ACK=1,seq=x+1,ack=y+1\n\n为什么三次不是两次？防止已失效连接请求到达服务器导致白白等待。\n\n四次挥手（释放连接）：\n1.客户端FIN=1\n2.服务端ACK\n3.服务端FIN=1\n4.客户端ACK，等待2MSL后关闭\n\n为什么四次？TCP全双工每端需单独关闭。等2MSL确保服务端收到最后ACK。",
+    "tags": [
+      "TCP",
+      "三次握手",
+      "四次挥手",
+      "连接"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "网络",
+    "question": "从输入URL到页面展示发生了什么？",
+    "answer": "1.URL解析：判断URL还是搜索关键词\n2.DNS解析：递归查询IP（浏览器缓存->hosts->路由器缓存->ISP DNS->根域名服务器）\n3.TCP连接：三次握手（HTTPS加TLS握手）\n4.发送HTTP请求\n5.服务器处理返回响应\n6.浏览器接收响应\n7.渲染页面：HTML->DOM树,CSS->CSSOM树,合并->Render树,布局Layout,绘制Paint,合成Composite\n8.TCP四次挥手关闭连接",
+    "tags": [
+      "浏览器",
+      "URL",
+      "渲染",
+      "DNS",
+      "HTTP"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "网络",
+    "question": "HTTP/1.1和HTTP/2的主要区别",
+    "answer": "| 特性 | HTTP/1.1 | HTTP/2 |\n|------|---------|--------|\n| 传输方式 | 文本明文 | 二进制帧 |\n| 连接复用 | 串行(队头阻塞) | 多路复用(并行) |\n| Header压缩 | 不压缩 | HPACK压缩 |\n| 服务器推送 | 不支持 | Server Push |\n\nHTTP/2核心：多路复用解决HTTP层队头阻塞；二进制分帧让多请求在一个TCP连接交错传输。HTTP/3使用QUIC(UDP)彻底解决TCP层队头阻塞。",
+    "tags": [
+      "HTTP/1.1",
+      "HTTP/2",
+      "多路复用",
+      "队头阻塞"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "网络",
+    "question": "常见HTTP状态码及含义",
+    "answer": "2xx成功：200 OK, 201 Created, 204 No Content\n3xx重定向：301永久(SEO权重转移), 302临时, 304 Not Modified, 307/308不改变方法\n4xx客户端错误：400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 405 Method Not Allowed, 429 Too Many Requests\n5xx服务端错误：500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout",
+    "tags": [
+      "HTTP",
+      "状态码",
+      "REST"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "网络",
+    "question": "Cookie、Session、Token(JWT)的区别",
+    "answer": "| 特性 | Cookie | Session | JWT |\n|------|--------|---------|-----|\n| 存储位置 | 浏览器 | 服务端 | 客户端 |\n| 安全性 | 可被篡改 | 安全(服务端) | 不可篡改(签名) |\n| 扩展性 | 单域名 | 需共享Session | 天然分布式 |\n| 状态 | 有状态 | 有状态 | 无状态 |\n\nJWT结构：Header.Payload.Signature。Payload不存敏感信息(Base64可解码)。\n最佳实践：Access Token短期+Refresh Token长期。JWT适合前后端分离/微服务。",
+    "tags": [
+      "Cookie",
+      "Session",
+      "JWT",
+      "Token",
+      "认证"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "TypeScript",
+    "question": "TS中interface和type的区别",
+    "answer": "| 特性 | interface | type |\n|------|----------|------|\n| 声明合并 | 支持 | 不支持 |\n| 继承方式 | extends | & 交叉类型 |\n| 联合类型 | 需先定义type | 直接A|B |\n| 元组 | 不支持 | [string,number] |\n| 映射类型 | 不支持 | in keyof |\n\n建议：定义对象结构优先interface；需要联合类型/元组/映射类型用type；公共API用interface方便消费者扩展。",
+    "tags": [
+      "TypeScript",
+      "interface",
+      "type",
+      "类型"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "TypeScript",
+    "question": "TS泛型Generics是什么？如何使用？",
+    "answer": "泛型允许定义时不指定具体类型，使用时再确定，实现类型安全的可复用代码。\n\n基本用法：function identity<T>(arg:T):T{return arg}\n泛型约束：T extends {length:number}限制类型范围\n\n常见场景：泛型函数(工具函数/API封装)、泛型接口(ApiResponse<T>)、泛型工具类型(Partial<T>/Pick<T,K>/Record<K,V>)。\n\n高级：条件类型(T extends U?X:Y)、infer关键字、模板字面量类型。",
+    "tags": [
+      "TypeScript",
+      "泛型",
+      "Generics",
+      "约束"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "TypeScript",
+    "question": "TS常用工具类型有哪些？",
+    "answer": "Partial<T>：所有属性变为可选\nRequired<T>：所有属性变为必填\nReadonly<T>：所有属性变为只读\nPick<T,K>：选取部分属性\nOmit<T,K>：排除部分属性\nRecord<K,V>：构造键值对象类型\nExclude<T,U>：排除可赋值给U的类型\nExtract<T,U>：提取可赋值给U的类型\nNonNullable<T>：排除null和undefined\nReturnType<T>：获取函数返回值类型\nParameters<T>：获取函数参数类型元组\nAwaited<T>：递归展开Promise返回值类型",
+    "tags": [
+      "TypeScript",
+      "工具类型",
+      "Partial",
+      "Pick",
+      "Omit"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "TypeScript",
+    "question": "TS中never和void的区别？",
+    "answer": "void：函数没有返回值（实际返回undefined）。function log(msg:string):void\n\nnever：函数永远不会完成执行（抛异常或无限循环）。function throwError(msg:string):never\n\nnever关键用途——穷举检查Exhaustive Check：在switch/default中用never确保覆盖所有情况，漏了分支会编译报错。\n\nnever是任何类型的子类型，没有任何类型是never的子类型（除了never本身）。",
+    "tags": [
+      "TypeScript",
+      "never",
+      "void",
+      "穷举检查"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "TypeScript",
+    "question": "tsconfig.json中strict模式包含哪些检查？",
+    "answer": "strict:true开启所有严格检查：\n1.strictNullChecks：null/undefined不能赋给其他类型\n2.noImplicitAny：禁止隐式any\n3.strictFunctionTypes：严格函数类型检查\n4.strictPropertyInitialization：类属性必须初始化\n5.noImplicitThis：禁止隐式any的this\n6.strictBindCallApply：严格检查bind/call/apply参数\n7.alwaysStrict：始终严格模式解析\n8.useUnknownInCatchVariables：catch变量默认unknown\n\n建议：新项目直接strict:true，老项目逐步开启。",
+    "tags": [
+      "TypeScript",
+      "strict",
+      "tsconfig",
+      "配置"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "算法与数据结构",
+    "question": "常见排序算法的时间复杂度和稳定性",
+    "answer": "| 算法 | 最优 | 平均 | 最差 | 空间 | 稳定性 |\n|------|------|------|------|------|--------|\n| 冒泡 | O(n) | O(n^2) | O(n^2) | O(1) | 稳定 |\n| 选择 | O(n^2) | O(n^2) | O(n^2) | O(1) | 不稳定 |\n| 插入 | O(n) | O(n^2) | O(n^2) | O(1) | 稳定 |\n| 快排 | O(nlogn) | O(nlogn) | O(n^2) | O(logn) | 不稳定 |\n| 归并 | O(nlogn) | O(nlogn) | O(nlogn) | O(n) | 稳定 |\n| 堆排 | O(nlogn) | O(nlogn) | O(nlogn) | O(1) | 不稳定 |\n\n实际应用：V8中Array.sort()使用Timsort；小数据量插入排序最好；需稳定且O(nlogn)用归并。",
+    "tags": [
+      "排序",
+      "时间复杂度",
+      "稳定性",
+      "快排"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "算法与数据结构",
+    "question": "什么是哈希表？如何处理哈希冲突？",
+    "answer": "哈希表通过哈希函数将键映射到存储桶位置，支持O(1)平均查找/插入/删除。\n\n冲突解决：\n1.链地址法Chaining：每个桶存链表/红黑树(Java HashMap、JS Map)。链表长度超阈值转红黑树。\n2.开放寻址法Open Addressing：找下一个空位（线性探测+1、二次探测+1+4+9、双重哈希用第二个哈希函数算步长）。\n\n负载因子=元素数/桶数，过高时扩容(rehash)。JS中Object键只能是字符串/Symbol；Map键可以是任何类型且保持插入顺序。",
+    "tags": [
+      "哈希表",
+      "HashMap",
+      "冲突",
+      "链地址法"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "算法与数据结构",
+    "question": "二叉树三种遍历方式及实现",
+    "answer": "前序(根左右)：根->左子树->右子树\n中序(左根右)：左子树->根->右子树\n后序(左右根)：左子树->右子树->根\n\n递归实现简单；迭代用栈。中序迭代：一路向左入栈->弹出访问->转向右子树。\n\n应用：BST中序遍历有序；前序用于序列化/反序列化；后序用于删除树(先删子节点)。",
+    "tags": [
+      "二叉树",
+      "遍历",
+      "前序",
+      "中序",
+      "后序"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "算法与数据结构",
+    "question": "动态规划的核心思想和解题步骤",
+    "answer": "DP通过把复杂问题分解为重叠子问题，保存子问题结果避免重复计算。\n\n适用条件：(1)最优子结构，(2)重叠子问题。\n\n解题步骤：1.定义状态dp[i]含义 2.推导状态转移方程 3.确定初始条件和边界 4.确定遍历顺序 5.可选空间优化。\n\n经典题：爬楼梯dp[i]=dp[i-1]+dp[i-2]；背包问题dp[i][w]=max(dp[i-1][w],dp[i-1][w-w_i]+v_i)；LIS；编辑距离。\n\n与贪心区别：贪心每步选最优不可回退；DP枚举所有可能保留最优结果。",
+    "tags": [
+      "动态规划",
+      "DP",
+      "状态转移",
+      "背包"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "算法与数据结构",
+    "question": "栈和队列的区别及各自适用场景",
+    "answer": "栈Stack：LIFO后进先出，操作push/pop/peek。应用：函数调用栈、括号匹配、表达式求值、撤销重做、浏览器前进后退、DFS。\n\n队列Queue：FIFO先进先出，操作enqueue/dequeue。应用：BFS、任务调度/消息队列、打印队列、JS宏任务/微任务队列。\n\n变种：双端队列Deque两端出入；优先队列按优先级出队(堆实现)；循环队列尾连头。",
+    "tags": [
+      "栈",
+      "队列",
+      "Stack",
+      "Queue",
+      "LIFO",
+      "FIFO"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "后端开发",
+    "question": "RESTful API设计原则",
+    "answer": "1.资源导向：URL表示资源非操作(GET /api/users/123而非/getUser)\n2.标准HTTP方法：GET获取/POST创建/PUT PATCH更新/DELETE删除\n3.状态码语义化：200/201/204/400/401/403/404/500\n4.版本管理：/api/v1/users或请求头版本控制\n5.分页过滤排序：?page=2&page_size=20&sort=-created_at\n6.嵌套资源最多2层\n7.HATEOAS：响应包含相关链接(可选)",
+    "tags": [
+      "RESTful",
+      "API设计",
+      "HTTP",
+      "规范"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "后端开发",
+    "question": "认证Authentication和授权Authorization的区别？",
+    "answer": "认证：验证你是谁（登录过程）\n授权：验证你能做什么（权限管理）\n\n认证方案：JWT Token(无状态分布式)、Session+Cookie(有状态传统)、OAuth 2.0(第三方登录)、SSO(企业内网)\n\n授权方案：RBAC基于角色(用户->角色->权限)、ABAC基于属性、ACL访问控制列表\n\nJWT最佳实践：Access Token短期(15-30min)+Refresh Token长期(7-30天)存httpOnly Cookie中；Token只存用户ID不存敏感信息。",
+    "tags": [
+      "认证",
+      "授权",
+      "JWT",
+      "OAuth",
+      "RBAC"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "后端开发",
+    "question": "什么是中间件Middleware？典型应用场景？",
+    "answer": "中间件是请求处理管道中，在请求到达最终处理函数之前/之后执行的函数。\n\n典型应用：\n1.日志记录：记录每个请求的方法/URL/耗时/状态码\n2.认证鉴权：验证Token注入当前用户\n3.CORS处理：添加跨域响应头\n4.限流Rate Limiting：限制API频率\n5.请求/响应压缩：gzip\n6.错误处理：统一异常捕获和格式化\n7.性能监控：记录请求耗时\n\n执行顺序很重要：日志最先，认证在业务逻辑之前。",
+    "tags": [
+      "中间件",
+      "Middleware",
+      "请求管道",
+      "AOP"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "后端开发",
+    "question": "微服务和单体架构的优缺点对比",
+    "answer": "单体架构：开发简单、部署方便、调试容易、事务简单；但耦合高、难扩展、技术栈锁定。\n\n微服务架构：独立部署扩展、技术多样性、故障隔离、团队自治；但分布式复杂(网络延迟/数据一致性)、运维成本高、测试困难。\n\n选择建议：早期从单体开始；规模增长后按业务边界逐步拆分；不要为了微服务而微服务。拆分原则：单一职责、高内聚低耦合、按业务领域拆。",
+    "tags": [
+      "微服务",
+      "单体架构",
+      "架构设计",
+      "分布式"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "后端开发",
+    "question": "常见设计模式及在项目中的应用",
+    "answer": "创建型：单例模式(数据库连接池/日志器)、工厂模式(支付策略工厂)、建造者模式(查询构建器)\n结构型：适配器模式(第三方API封装)、装饰器模式(Python/TS装饰器/Express中间件)、代理模式(懒加载/缓存代理)\n行为型：观察者模式(事件监听/发布订阅/响应式数据)、策略模式(不同折扣计算)、责任链模式(中间件/审批流)\n\nSOLID原则：单一职责、开闭原则、里氏替换、接口隔离、依赖反转。",
+    "tags": [
+      "设计模式",
+      "单例",
+      "工厂",
+      "观察者",
+      "策略",
+      "SOLID"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "数据库",
+    "question": "数据库索引的原理和优化策略",
+    "answer": "索引是帮助数据库快速查找的数据结构，常用B+树实现。\n\nB+树特点：所有数据存叶子节点；叶子节点链表连接支持范围查询；树高3-4层每次查询只需几次I/O。\n\n索引类型：主键索引(聚集索引)、二级索引(非聚集需回表)、联合索引(最左前缀)、唯一索引、全文索引。\n\n优化策略：\n1.最左前缀原则：联合索引按创建顺序匹配\n2.覆盖索引：查询字段都在索引中无需回表\n3.避免索引失效：不在索引列做函数运算、避免前置模糊%\n4.合适列建索引：WHERE/JOIN/ORDER BY中的列\n5.不过度索引（影响写入）\n6.EXPLAIN分析执行计划",
+    "tags": [
+      "索引",
+      "B+树",
+      "优化",
+      "最左前缀",
+      "EXPLAIN"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "数据库",
+    "question": "SQL优化有哪些常用方法？",
+    "answer": "1.避免SELECT*：只查需要的列\n2.合理使用索引：WHERE/JOIN/ORDER BY列建索引\n3.避免索引失效：不函数操作、不用前置模糊\n4.大表分页优化：游标分页替代OFFSET（WHERE id>last_id LIMIT 20）\n5.JOIN优化：小表驱动大表、确保JOIN列有索引\n6.子查询替换为JOIN\n7.适当反范式化：冗余换性能\n8.分析慢查询日志\n9.合理分库分表：垂直(按业务)+水平(按数据量)\n10.读写分离：主库写从库读",
+    "tags": [
+      "SQL优化",
+      "分页",
+      "JOIN",
+      "慢查询"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "数据库",
+    "question": "数据库事务的ACID特性和隔离级别",
+    "answer": "ACID：Atomicity原子性(全部成功或回滚)、Consistency一致性(满足约束)、Isolation隔离性(并发互不干扰)、Durability持久性(永久保存)。\n\n四种隔离级别（低到高）：\n| 级别 | 脏读 | 不可重复读 | 幻读 |\n| READ UNCOMMITTED | 有 | 有 | 有 |\n| READ COMMITTED | 无 | 有 | 有 |\n| REPEATABLE READ | 无 | 无 | 有(MySQL间隙锁解决) |\n| SERIALIZABLE | 无 | 无 | 无 |\n\n脏读：读到未提交修改。不可重复读：两次读到结果不同。幻读：两次查询行数不同。\nMySQL InnoDB默认REPEATABLE READ，MVCC+间隙锁解决幻读。",
+    "tags": [
+      "事务",
+      "ACID",
+      "隔离级别",
+      "MVCC",
+      "脏读",
+      "幻读"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "数据库",
+    "question": "SQL与NoSQL数据库的区别及各自适用场景",
+    "answer": "| 特性 | SQL | NoSQL |\n|------|-----|-------|\n| 数据模型 | 结构化预定义 | 灵活(键值/文档/列族/图) |\n| ACID | 强支持 | 通常最终一致性 |\n| 扩展 | 垂直 | 水平(分布式) |\n| JOIN | 原生支持 | 通常不支持 |\n| 示例 | MySQL,PG | MongoDB,Redis,Cassandra |\n\nNoSQL四大类：文档型MongoDB(内容管理)、键值型Redis(缓存/Session)、列族型Cassandra(时序数据)、图数据库Neo4j(社交关系)。\n\n现实中常用混合架构：MySQL业务数据+Redis缓存+ES搜索。",
+    "tags": [
+      "SQL",
+      "NoSQL",
+      "MongoDB",
+      "Redis",
+      "数据库选型"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "操作系统",
+    "question": "进程和线程的区别？多线程如何同步？",
+    "answer": "进程：OS资源分配最小单位，独立内存空间。\n线程：CPU调度最小单位，共享进程内存。\n\n| 特性 | 进程 | 线程 |\n|------|------|------|\n| 内存 | 独立 | 共享(堆/全局变量) |\n| 创建开销 | 大 | 小 |\n| 通信 | IPC(管道/消息队列/共享内存) | 直接读写共享内存 |\n| 崩溃影响 | 不互相影响 | 可能导致整个进程崩溃 |\n\n线程同步：互斥锁Mutex、信号量Semaphore、读写锁(读共享写互斥)、条件变量、原子操作。\nJS是单线程但可通过Web Workers创建额外线程。",
+    "tags": [
+      "进程",
+      "线程",
+      "同步",
+      "互斥锁",
+      "信号量"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "操作系统",
+    "question": "什么是死锁？产生条件及如何避免？",
+    "answer": "死锁：两个或多个进程互相等待对方持有的资源，导致全部无法继续。\n\n四个必要条件：(1)互斥条件 (2)持有并等待 (3)不可剥夺 (4)循环等待。同时满足才会死锁。\n\n预防（破坏条件之一）：一次性申请所有资源破坏持有等待；允许抢占破坏不可剥夺；资源按顺序申请破坏循环等待。\n\n避免：银行家算法动态检测资源分配安全性。检测与恢复：允许死锁发生，检测到后回滚或终止进程。\n\n实际开发：尽量减少锁粒度和持有时间，避免嵌套锁。",
+    "tags": [
+      "死锁",
+      "银行家算法",
+      "互斥",
+      "死锁预防"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "操作系统",
+    "question": "内存管理中分页和分段的区别",
+    "answer": "分页Paging：物理内存划为固定大小帧(frame)，逻辑内存划为同样大小页(page，通常4KB)。无外部碎片，有内部碎片。对程序员不可见。\n\n分段Segmentation：按语义划为不同大小段（代码段/数据段/堆/栈）。无内部碎片，有外部碎片。对程序员可见。\n\n段页式（现代OS）：先按段划分，每段内部再分页，结合两者优点。x86-64采用此方式。\n\n虚拟内存：每个进程独立地址空间，通过页表映射到物理内存，实现内存隔离和更大地址空间。",
+    "tags": [
+      "分页",
+      "分段",
+      "虚拟内存",
+      "内存管理",
+      "页表"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "工程化",
+    "question": "Webpack的核心概念和打包原理",
+    "answer": "Webpack是模块打包器，将各种资源(JS/CSS/图片等)视为模块，构建依赖图输出优化后的bundles。\n\n核心概念：Entry入口、Output输出、Loader转换非JS文件、Plugin扩展功能、Mode模式。\n\n打包流程：1.从entry递归解析依赖 2.每个模块用loader转换 3.生成依赖图 4.打包成chunk 5.输出文件。\n\n优化：代码分割splitChunks、Tree Shaking、懒加载、压缩、持久化缓存。\n\n替代品：Vite(基于ESM开发更快)、Turbopack、esbuild。",
+    "tags": [
+      "Webpack",
+      "打包",
+      "Loader",
+      "Plugin",
+      "构建"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "工程化",
+    "question": "Git常用工作流和命令",
+    "answer": "常用工作流：Git Flow(main/develop/feature/release/hotfix)、GitHub Flow(main+feature简单高效)、Trunk-Based(都在main用feature flag控制)。\n\n常用命令：git branch/checkout -b创建分支、git merge合并、git rebase变基保持线性历史、git stash暂存、git reset --soft HEAD~1撤销commit保留更改、git reset --hard撤销并丢弃、git revert创建反向commit、git cherry-pick挑选合并、git log --oneline --graph查看历史图、git reflog查看所有操作历史。\n\n团队协作：提交前rebase main保持清洁；用PR/MR代码审查。",
+    "tags": [
+      "Git",
+      "工作流",
+      "分支",
+      "merge",
+      "rebase"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "工程化",
+    "question": "CI/CD是什么？如何设计CI/CD流程？",
+    "answer": "CI持续集成：频繁合并代码到主干，自动构建测试。Push->Lint->Build->Unit Test->反馈。\nCD持续交付/部署：持续交付需手动触发发布；持续部署全自动到生产。\n\n典型流程：Push->Lint->Build->Unit Test->Build Image->Deploy Staging->Integration Test->Manual Approve->Deploy Production->Health Check。\n\n工具：GitHub Actions、GitLab CI、Jenkins、CircleCI。\n\n关键实践：快速反馈(<10min)、环境一致性(Docker)、可回滚部署(蓝绿/金丝雀)、Secrets管理敏感配置。",
+    "tags": [
+      "CI/CD",
+      "DevOps",
+      "自动化",
+      "部署",
+      "GitHub Actions"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "工程化",
+    "question": "Docker核心概念：镜像、容器、Dockerfile",
+    "answer": "镜像Image：应用只读模板，包含运行环境和代码，分层存储。\n容器Container：镜像运行实例，独立文件系统/网络/进程空间。\nDockerfile：构建镜像的脚本。\n\n常用命令：docker build构建、docker run运行、docker ps查看、docker logs查看日志、docker exec进入容器、docker-compose up启动多容器。\n\nDockerfile最佳实践：(1)轻量基础镜像alpine (2)多阶段构建减小体积 (3)充分利用层缓存(先COPY package.json再npm install最后COPY.) (4)不以root运行 (5).dockerignore排除不必要文件。",
+    "tags": [
+      "Docker",
+      "容器",
+      "镜像",
+      "Dockerfile",
+      "Docker Compose"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "async/await 的原理是什么？与 Generator 的关系？",
+    "answer": "async/await 是 Promise 的语法糖，让异步代码看起来像同步。async 函数返回 Promise，await 暂停执行直到 Promise 完成。\n\n本质上是 Generator + 自动执行器的组合。Generator 通过 yield 暂停，next() 恢复；async/await 将 await 视为 yield，内置自动执行器递归处理 Promise。\n\n错误处理：用 try/catch 包裹 await，或 .catch() 在调用处处理。\n\n注意事项：\n1. await 会阻塞当前 async 函数内后续代码\n2. 多个独立请求应用 Promise.all 并行\n3. 循环中使用 await 需谨慎（串行），应用 Promise.all 优化\n4. 顶层 await 在 ES2022 模块中可用",
+    "tags": [
+      "async",
+      "await",
+      "Generator",
+      "异步"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "JS 模块化方案：CommonJS vs ESM vs AMD vs UMD",
+    "answer": "CommonJS：Node.js 默认，同步加载，require/module.exports，动态引入，运行时确定依赖。不适合浏览器。\n\nESM(ES Modules)：ES6 标准，import/export，静态分析（编译时确定依赖），支持 Tree Shaking。现代浏览器和 Node.js 都支持。\n\nAMD：异步模块定义，RequireJS 实现，用于浏览器，define/require。\n\nUMD：通用模块定义，兼容 CommonJS+AMD+全局变量，打包库时常用。\n\n关键区别：\n- CJS 是值拷贝，ESM 是只读引用（live binding）\n- CJS 同步，ESM 异步\n- ESM 支持静态分析，可 Tree Shaking\n- Node.js 中 .mjs 或 package.json type:module 启用 ESM",
+    "tags": [
+      "模块化",
+      "CommonJS",
+      "ESM",
+      "ES Modules",
+      "import"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "Proxy 和 Reflect 的作用及应用场景",
+    "answer": "Proxy 用于创建对象的代理，拦截并自定义基本操作（get/set/has/deleteProperty 等 13 种陷阱）。\n\nReflect 是内置对象，提供拦截 JS 操作的默认行为方法，与 Proxy 陷阱一一对应。\n\n应用场景：\n1. Vue 3 响应式系统：用 Proxy 替代 Object.defineProperty\n2. 数据校验：set 陷阱中校验赋值\n3. 日志/性能监控：拦截函数调用\n4. 负索引数组：proxy[-1] 访问最后一个元素\n5. 默认值：访问不存在的属性返回默认值\n6. 私有属性保护：has/get 陷阱中拦截 _ 开头的属性\n\nReflect 优势：\n- 更函数式的 API：Reflect.has(obj, key) vs key in obj\n- 返回布尔值表示成功/失败\n- 与 Proxy 陷阱配合保证默认行为",
+    "tags": [
+      "Proxy",
+      "Reflect",
+      "响应式",
+      "Vue3"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "WeakMap 和 WeakSet 的特点及使用场景",
+    "answer": "WeakMap：键必须是对象，值任意。键是弱引用（不阻止垃圾回收），不可迭代。\nWeakSet：值必须是对象，弱引用，不可迭代。\n\n与 Map/Set 的区别：\n- WeakMap/WeakSet 的键/值是弱引用，不阻止 GC\n- 不可迭代（无 keys/values/entries/size/forEach）\n- 只有 get/set/has/delete 方法\n\n使用场景：\n1. 存储 DOM 节点相关数据（节点被移除后自动释放）\n2. 私有属性存储（用 WeakMap 存实例私有数据）\n3. 缓存/记忆化（缓存计算结果，对象销毁时缓存自动清理）\n4. 防止内存泄漏（临时对象关联数据不用手动清理）",
+    "tags": [
+      "WeakMap",
+      "WeakSet",
+      "内存管理",
+      "垃圾回收"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "Set 和 Map 数据结构的使用场景",
+    "answer": "Set：存储唯一值（任意类型），自动去重。\n- 方法：add/delete/has/clear/size\n- 遍历：forEach/for...of/keys/values/entries\n\nMap：键值对集合，键可以是任何类型（Object 的键只能是字符串/Symbol）。\n- 保持插入顺序\n- 方法：set/get/delete/has/clear/size\n- 遍历：forEach/for...of\n\n使用场景：\n- Set：数组去重、交集/并集/差集运算、标记已访问节点（图中检测环）\n- Map：缓存（键为对象）、计数器（word count）、元数据关联\n\n性能：频繁增删查时 Map/Set 比 Object/Array 快。",
+    "tags": [
+      "Set",
+      "Map",
+      "数据结构",
+      "去重"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "前端存储方案：Cookie/LocalStorage/SessionStorage/IndexedDB",
+    "answer": "| 特性 | Cookie | LocalStorage | SessionStorage | IndexedDB |\n|------|--------|-------------|---------------|-----------|\n| 容量 | ~4KB | ~5-10MB | ~5-10MB | 无上限(按配额) |\n| 过期 | 可设置 | 永久 | 关闭标签页 | 永久 |\n| 作用域 | 同源+路径 | 同源 | 同源+标签页 | 同源 |\n| 发送到服务器 | 每次请求自动带 | 不发送 | 不发送 | 不发送 |\n| API | document.cookie | 同步简单API | 同步简单API | 异步复杂API |\n\n选择建议：\n- Token 存储：httpOnly Cookie（安全）\n- 用户偏好：LocalStorage\n- 表单临时数据：SessionStorage\n- 大量结构化数据/离线应用：IndexedDB",
+    "tags": [
+      "存储",
+      "Cookie",
+      "LocalStorage",
+      "SessionStorage",
+      "IndexedDB"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "错误处理：try-catch vs Promise.catch vs window.onerror",
+    "answer": "同步代码：try-catch 捕获同步错误，不能捕获异步错误。\n\nPromise 错误：.catch() 或 try-catch + await。Promise 中未捕获的 reject 触发 unhandledrejection 事件。\n\n全局错误：\n- window.onerror：捕获全局同步错误（不含资源加载错误）\n- window.addEventListener(\"error\")：捕获资源加载错误\n- window.addEventListener(\"unhandledrejection\")：捕获未处理的 Promise reject\n\n最佳实践：\n1. 业务代码用 try-catch + async/await\n2. 全局兜底用 unhandledrejection + window.onerror\n3. 错误上报：Sentry/自建日志服务\n4. React 中用 Error Boundary 捕获渲染错误",
+    "tags": [
+      "错误处理",
+      "try-catch",
+      "Promise",
+      "Error Boundary"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "如何实现一个 EventEmitter（发布订阅模式）？",
+    "answer": "发布订阅模式（Publish-Subscribe）让组件之间松耦合通信。\n\n核心实现：\nclass EventEmitter {\n  constructor() { this.events = {}; }\n  on(event, fn) {\n    (this.events[event] ||= []).push(fn);\n    return () => this.off(event, fn); // 返回取消订阅函数\n  }\n  off(event, fn) {\n    this.events[event] = this.events[event]?.filter(f => f !== fn);\n  }\n  once(event, fn) {\n    const wrapper = (...args) => { fn(...args); this.off(event, wrapper); };\n    this.on(event, wrapper);\n  }\n  emit(event, ...args) {\n    this.events[event]?.forEach(fn => fn(...args));\n  }\n}\n\n应用：Node.js EventEmitter、Vue /、React 状态管理库、浏览器事件系统。\n\nvs 观察者模式：发布订阅有中间调度中心；观察者模式是 Subject 直接通知 Observer。",
+    "tags": [
+      "EventEmitter",
+      "发布订阅",
+      "观察者模式",
+      "设计模式"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "React",
+    "question": "React Fiber 架构的原理是什么？",
+    "answer": "Fiber 是 React 16 引入的新的协调引擎，重写了核心算法。\n\n核心概念：Fiber 节点是工作单元，React 将渲染工作分成可中断的小块（Fiber 树）。\n\n双缓存机制：current 树（当前屏幕显示）+ workInProgress 树（正在构建），构建完成后切换指针。\n\n工作流程（Render + Commit 两阶段）：\n1. Render 阶段（可中断）：遍历 Fiber 树，标记变化（增/删/改），使用 requestIdleCallback 调度以避免阻塞主线程。\n2. Commit 阶段（不可中断）：将变更一次性应用到 DOM。\n\n调度优先级：\n- 同步优先级：用户输入、点击\n- 默认优先级：数据更新\n- 低优先级：离屏渲染\n- 空闲优先级：预加载\n\n为什么需要 Fiber：之前的 Stack Reconciler 递归不可中断，长任务阻塞主线程导致卡顿。Fiber 实现了增量渲染和优先级调度。",
+    "tags": [
+      "Fiber",
+      "协调",
+      "双缓存",
+      "优先级",
+      "增量渲染"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "React",
+    "question": "useMemo、useCallback、React.memo 的区别和使用场景",
+    "answer": "React.memo：高阶组件，对组件 props 进行浅比较，props 不变则跳过渲染。\n- 场景：纯展示组件、列表项组件\n\nuseMemo：缓存计算结果，依赖不变返回缓存值。\n- 场景：昂贵的计算（排序/过滤大数据）、生成派生状态、稳定引用对象\n\nuseCallback：缓存函数引用，依赖不变返回同一函数。\n- 场景：传给子组件的回调（配合 React.memo）、useEffect 的依赖函数、自定义 Hook 返回值\n\n注意事项：\n1. 不是所有地方都需要 memo，只在性能瓶颈处使用\n2. 依赖数组必须包含所有使用的变量\n3. 不合理使用反而增加内存开销（缓存也有成本）\n4. React 19 的 React Compiler 将自动处理这些优化",
+    "tags": [
+      "useMemo",
+      "useCallback",
+      "React.memo",
+      "性能优化"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "React",
+    "question": "React 中如何处理副作用（Side Effects）？",
+    "answer": "副作用是组件渲染之外的操作：数据请求、订阅、DOM 操作、定时器等。\n\nuseEffect：最常用的副作用处理\n- 不带依赖：每次渲染后执行\n- []：仅挂载时执行\n- [dep]：依赖变化时执行\n- 返回清理函数：卸载或下次执行前调用\n\nuseLayoutEffect：DOM 变更后同步执行，在浏览器绘制前。用于：读取 DOM 尺寸/位置并同步修改、避免闪烁。\n\nuseInsertionEffect：CSS-in-JS 库注入样式，在 DOM 变更前执行（React 18）。\n\n最佳实践：\n1. 每个 effect 只做一件事\n2. 清理订阅、定时器、事件监听\n3. 使用 AbortController 取消 fetch\n4. 数据请求考虑 React Query/SWR 而非手写 useEffect",
+    "tags": [
+      "useEffect",
+      "副作用",
+      "useLayoutEffect",
+      "清理"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "React",
+    "question": "React 状态提升和组合模式",
+    "answer": "状态提升（Lifting State Up）：将共享状态移到最近的公共祖先组件。\n- 问题：props drilling，中间组件被迫传递不关心的 props\n- 解决：Context、状态管理库\n\n组合模式（Composition）：\n1. children prop：组件作为子元素传递\n2. render props：通过函数 prop 控制渲染\n3. slots：多个命名插槽\n4. 高阶组件：withXxx(WrappedComponent)\n\n组合优于继承：React 推荐用组合而非继承来复用代码。组合更灵活、更显式、更容易理解。\n\nReact 19 改进：更简洁的 Context 用法，use() Hook 可在条件/循环中读取 Context。",
+    "tags": [
+      "状态提升",
+      "组合",
+      "props drilling",
+      "Context"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "React",
+    "question": "React 错误边界（Error Boundary）的原理和使用",
+    "answer": "Error Boundary 是 React 组件，捕获子组件渲染期间的 JS 错误，显示降级 UI。\n\n实现：类组件中定义 static getDerivedStateFromError(error) 和/或 componentDidCatch(error, info)。\n\n注意事项：\n- 只能捕获渲染期间的错误，不能捕获：事件处理、异步代码、服务端渲染、Error Boundary 自身的错误\n- 函数组件目前不能直接实现（需包一层类组件或使用 react-error-boundary 库）\n- 事件处理错误用 try-catch\n\n最佳实践：\n1. 在路由级别、组件树关键位置放置\n2. 错误上报到监控系统（Sentry）\n3. 提供重试按钮\n4. 开发模式下错误会冒泡到浏览器控制台",
+    "tags": [
+      "Error Boundary",
+      "错误处理",
+      "getDerivedStateFromError"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "React",
+    "question": "React 服务端渲染（SSR）的原理和 Next.js 的 SSR 策略",
+    "answer": "SSR 在服务端将 React 组件渲染为 HTML 字符串，发送到客户端。客户端 Hydration 将 HTML 转为可交互的 React 组件。\n\n流程：\n1. 服务端渲染 HTML + 脱水数据（Serialization）\n2. 浏览器接收 HTML（首屏快、SEO 友好）\n3. JS 加载后 Hydration（注入事件、状态）\n4. 客户端接管（SPA 模式）\n\nNext.js 策略：\n- SSR(Server-Side Rendering)：每次请求动态渲染\n- SSG(Static Site Generation)：构建时生成静态页面\n- ISR(Incremental Static Regeneration)：按需重新生成静态页面\n- RSC(React Server Components)：默认服务端组件，零 JS 发送到客户端\n\nNext.js App Router 默认所有组件是 RSC，关键优势是减少客户端 JS 体积。",
+    "tags": [
+      "SSR",
+      "Next.js",
+      "RSC",
+      "Hydration",
+      "SEO"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "React",
+    "question": "React 18 的 Suspense 和数据获取",
+    "answer": "Suspense 让组件等待异步操作完成，显示 fallback 内容。\n\n基本用法：\n<Suspense fallback={<Loading />}>\n  <AsyncComponent />\n</Suspense>\n\n数据获取：传统用 useEffect + loading state；Suspense 方式组件直接 throw Promise，React 捕获并等待。\n\nReact 18 支持 Streaming SSR + Suspense：服务端先发送 HTML 壳，组件就绪后再流式发送。\n\nReact 19 改进：\n- Suspense 兄弟组件并行渲染\n- use() Hook：在渲染期间读取 Promise/Context，自动与 Suspense 集成\n\n最佳实践：\n1. 在合适的层级放置 Suspense 边界\n2. 嵌套 Suspense 实现粒度加载\n3. 配合 Error Boundary 处理加载失败\n4. 用 useTransition 避免 Suspense 频繁切换",
+    "tags": [
+      "Suspense",
+      "数据获取",
+      "Streaming",
+      "SSR",
+      "React19"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "React",
+    "question": "React 19 有哪些重要新变化？",
+    "answer": "1. React Compiler：自动缓存和memoization，不需要手动 useMemo/useCallback/React.memo\n2. Server Components 稳定：默认在服务端渲染，零客户端JS\n3. Actions：form action 简化表单处理，useFormStatus/useFormState\n4. use() Hook：在渲染时读取 Promise/Context，支持条件调用\n5. Document Metadata：组件中直接写 title/meta/link 标签\n6. Asset Loading：preload/preconnect/dns-prefetch 等资源提示\n7. Ref as a prop：ref 作为普通 prop 传递，不再需要 forwardRef\n8. useOptimistic：乐观更新UI\n9. Context 改进：直接用 Context 作为 Provider\n10. Hydration 错误改进：更清晰的错误信息和建议",
+    "tags": [
+      "React 19",
+      "React Compiler",
+      "Server Components",
+      "Actions",
+      "use"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "AI应用开发",
+    "question": "什么是 RAG（检索增强生成）？它的架构是怎样的？",
+    "answer": "RAG(Retrieval-Augmented Generation) 是将信息检索与 LLM 生成结合的技术，让模型能基于外部知识库回答问题，减少幻觉。\n\n架构流程：\n1. 文档处理：将知识库文档切分(Chunking)->文本嵌入(Embedding)->存入向量数据库\n2. 查询处理：用户问题->生成查询向量->向量数据库检索 Top-K 相关文档\n3. 增强生成：将检索结果作为上下文 + 用户问题 -> Prompt 模板 -> LLM 生成回答\n\n关键组件：\n- Embedding 模型：text-embedding-3-small/large、bge-large、m3e\n- 向量数据库：Pinecone、Milvus、Weaviate、Qdrant、Chroma\n- 框架：LangChain、LlamaIndex、Dify\n\n进阶技术：\n- HyDE：用假设文档增强检索\n- Multi-query：多角度查询提升召回\n- Rerank：用 Cross-encoder 重排序结果\n- Self-RAG：模型自我反思检索质量",
+    "tags": [
+      "RAG",
+      "检索增强",
+      "Embedding",
+      "向量数据库",
+      "LangChain"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "AI应用开发",
+    "question": "LLM 应用开发中 Prompt Engineering 的核心技巧",
+    "answer": "Prompt Engineering 是通过精心设计输入提示来引导 LLM 产生期望输出的技术。\n\n核心技巧：\n1. 角色设定：你是一个资深的XX专家\n2. 结构化指令：任务目标->背景信息->约束条件->输出格式\n3. Few-shot Prompting：提供2-5个输入输出示例\n4. Chain-of-Thought(CoT)：引导模型逐步推理\n5. 分步思考：Let us think step by step\n6. 自我反思：审查你的回答并改进\n\n高级技巧：\n- Tree of Thoughts(ToT)：探索多条推理路径\n- ReAct：推理+行动交替(Synergizing Reasoning and Acting)\n- 结构化输出：指定 JSON Schema/function calling\n- 负面提示：明确说明不要做什么\n\n注意事项：\n- 提示长度与成本成正比\n- 不同模型对提示敏感度不同(需针对性调优)\n- 用 Prompt Version Control 管理迭代",
+    "tags": [
+      "Prompt Engineering",
+      "CoT",
+      "Few-shot",
+      "ReAct"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "AI应用开发",
+    "question": "Function Calling / Tool Use 的原理和使用场景",
+    "answer": "Function Calling 让 LLM 能够调用外部工具/API来扩展能力，是Agent的核心机制。\n\n工作原理：\n1. 定义函数JSON Schema（名称/描述/参数）\n2. 用户输入+函数列表发给LLM\n3. LLM 判断是否需要调用函数，返回函数名和参数JSON\n4. 开发者执行函数，将结果返回给LLM\n5. LLM 基于结果生成最终回复\n\n使用场景：\n- 实时数据：天气/股票/新闻查询\n- 数据库操作：自然语言转SQL查询\n- 外部API：邮件发送/日程创建/代码执行\n- 多模态输出：生成图表/地图/文件\n\nOpenAI 并行调用：一次可返回多个function call。\n\n注意事项：\n- 函数描述必须清晰，避免模型误判\n- 参数类型和约束要准确\n- 敏感操作需用户确认(approval flow)\n- 实现超时和错误处理",
+    "tags": [
+      "Function Calling",
+      "Tool Use",
+      "OpenAI",
+      "API",
+      "Agent"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "AI应用开发",
+    "question": "大模型的 Token 和 Context Window 概念",
+    "answer": "Token：LLM 处理文本的最小单位。英文约 1 token = 0.75 词(3-4个字符)；中文约 1 token = 0.5-0.8 个汉字。\n\nContext Window：模型一次能处理的最大 token 数（输入+输出总和）。\n\n主流模型 Context Window：\n- GPT-4o：128K\n- GPT-4 Turbo：128K\n- Claude 3.5 Sonnet：200K\n- Claude Opus 4：200K\n- Gemini 1.5 Pro：2M\n- DeepSeek-V3：128K\n\nToken 限制应对策略：\n1. 文本分块(Chunking)：长文档分段处理\n2. 滑动窗口：只保留最近对话\n3. 摘要压缩：总结历史对话\n4. RAG：只检索相关内容\n5. 长上下文模型选择\n\n成本：按 token 计费，输入和输出通常分开定价。输出 token 比输入贵。",
+    "tags": [
+      "Token",
+      "Context Window",
+      "上下文窗口",
+      "分块"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "AI应用开发",
+    "question": "什么是向量数据库？为什么 RAG 需要它？",
+    "answer": "向量数据库专门存储和检索高维向量（Embedding），支持相似度搜索。\n\n为什么需要：传统数据库按精确值查询；向量数据库按语义相似度查询。\n\n核心概念：\n- Embedding：将文本/图片转为固定维度向量\n- 相似度度量：余弦相似度、欧氏距离、点积\n- ANN(近似最近邻)：HNSW、IVF、PQ 等索引算法\n\n主流向量数据库：\n- 专用：Pinecone、Milvus、Weaviate、Qdrant、Chroma\n- 扩展：pgvector(PostgreSQL)、Redis(RedisSearch)、Elasticsearch\n\n选择考虑：\n- 数据规模：十万级 vs 亿级\n- 性能要求：毫秒级 vs 秒级\n- 过滤能力：元数据过滤+向量搜索(Hybrid Search)\n- 部署方式：云服务 vs 自托管 vs 嵌入式\n\nRAG 中使用：文档->Chunk->Embedding->存向量库->查询时相似度搜索 Top-K。",
+    "tags": [
+      "向量数据库",
+      "Embedding",
+      "ANN",
+      "相似度搜索",
+      "Milvus"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "AI应用开发",
+    "question": "大模型微调（Fine-tuning）的方法和场景",
+    "answer": "Fine-tuning 是在预训练模型基础上，用特定领域数据继续训练，让模型适应特定任务。\n\n方法分类：\n1. 全量微调(Full Fine-tuning)：更新所有参数，成本高效果好\n2. LoRA(Low-Rank Adaptation)：只训练低秩矩阵，参数减少99%+，显存低\n3. QLoRA：LoRA+量化(4-bit)，单GPU可微调70B模型\n4. Prefix Tuning：只训练前缀向量\n5. P-Tuning：训练连续Prompt\n6. Adapter：插入小型网络层\n\n适用场景：\n- 特定风格/style：客服语气、品牌语调\n- 特定领域：医疗/法律/金融术语\n- 结构化输出：固定JSON格式\n- 成本优化：微调小模型替代大模型\n\nvs RAG：微调是内部知识；RAG是外部知识。推荐先RAG后微调。",
+    "tags": [
+      "Fine-tuning",
+      "微调",
+      "LoRA",
+      "QLoRA",
+      "Adapter"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "AI应用开发",
+    "question": "LLM 应用的缓存和成本优化策略",
+    "answer": "LLM 调用成本高且慢，缓存和优化至关重要。\n\n缓存策略：\n1. 精确缓存：相同输入->相同输出（问题完全一致）\n2. 语义缓存：相似问题->相同答案（用向量相似度匹配）\n3. 分层缓存：L1(内存LRU)+L2(Redis)+L3(数据库)\n4. Prompt 缓存：Anthropic/OpenAI 对重复前缀自动缓存\n\n成本优化：\n1. 模型选择：简单任务用小模型(GPT-4o-mini/Haiku)\n2. Prompt 压缩：精简系统提示和示例\n3. 批处理：合并多个请求\n4. 流式输出：提升用户体验同时控制成本\n5. 速率限制：防止误用导致费用暴增\n6. 自托管模型：高并发时自部署开源模型(vLLM/Ollama)\n\n缓存框架：GPTCache、LangChain Cache、自定义Redis方案。\n\n监控：记录每个请求的 token 消耗和成本，设置预算告警。",
+    "tags": [
+      "缓存",
+      "成本优化",
+      "语义缓存",
+      "Prompt缓存",
+      "Token"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "AI应用开发",
+    "question": "如何评估 LLM 应用的输出质量？",
+    "answer": "评估LLM输出是多维度的，不能只看单一指标。\n\n评估维度：\n1. 准确性：事实是否正确、有无幻觉\n2. 相关性：是否回答用户问题\n3. 完整性：是否覆盖所有要点\n4. 一致性：同样问题不同时间回答是否一致\n5. 安全性：有害内容/隐私泄露\n6. 流畅性：语言自然度\n\n评估方法：\n1. 人工评估：专家打分(最可靠但成本高)\n2. LLM-as-Judge：用GPT-4评估其他模型输出\n3. 自动指标：BLEU/ROUGE(翻译摘要)、BERTScore(语义相似度)\n4. RAG评估：RAGAS框架(忠实度/相关性/上下文召回)\n5. A/B测试：在线对比流量效果\n\n评估工具：\n- RAGAS、DeepEval、LangSmith、TruLens\n- 构建 Golden Dataset(标准答案集)\n- 持续监控：漂移检测、用户反馈收集",
+    "tags": [
+      "评估",
+      "LLM-as-Judge",
+      "RAGAS",
+      "幻觉检测"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "AI应用开发",
+    "question": "大模型的幻觉（Hallucination）问题如何缓解？",
+    "answer": "幻觉是LLM生成看似合理但实际错误或不存在的输出。\n\n产生原因：\n- 训练数据的局限性/噪声\n- 概率性生成本质(非知识检索)\n- 缺乏实时/领域知识\n- 长文本中遗忘上下文\n\n缓解策略：\n1. RAG：基于外部知识库检索事实\n2. Grounding：让模型引用来源，Only answer from context\n3. 约束输出：Few-shot + 严格JSON Schema\n4. CoT推理：分步思考减少跳跃错误\n5. Self-Consistency：多次采样取多数结果\n6. 事实性校验：用搜索引擎验证关键信息\n7. 微调：用高质量标注数据减少幻觉倾向\n8. 温度调低：temperature=0 减少随机性\n\n完全消除幻觉目前不可能，但可有效降低。关键是评估+监控。",
+    "tags": [
+      "幻觉",
+      "Hallucination",
+      "RAG",
+      "Grounding"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "AI应用开发",
+    "question": "LangChain 和 LlamaIndex 的对比及选择",
+    "answer": "LangChain：通用LLM应用框架，提供完整的链(Chain)和Agent抽象。\n- 核心：Chain(链式调用)、Agent(推理+行动)、Memory(对话记忆)、Tool(工具集成)\n- 适合：复杂的Agent工作流、多步骤推理、工具编排\n- 特点：模块化、生态丰富(大量集成)、学习曲线陡\n\nLlamaIndex(原GPT Index)：专注于数据索引和检索的框架。\n- 核心：Data Connector(数据加载)、Index(索引结构)、Query Engine(查询)、Chat Engine(对话)\n- 适合：RAG应用、知识库问答、文档分析\n- 特点：检索策略丰富(树/列表/关键词)、上手快\n\n选择：\n- 纯RAG/文档问答 -> LlamaIndex\n- 复杂Agent/多工具编排 -> LangChain\n- 简单项目 -> 直接用API+自定义逻辑\n- 快速搭建 -> Dify/Flowise 等低代码平台\n\n两者可结合使用：LlamaIndex做索引检索，LangChain做工作流编排。",
+    "tags": [
+      "LangChain",
+      "LlamaIndex",
+      "框架对比",
+      "RAG",
+      "Agent"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "AI Agent开发",
+    "question": "什么是 AI Agent？它的核心架构是什么？",
+    "answer": "AI Agent 是能够自主感知环境、做出决策、执行行动以达到目标的智能系统。与传统LLM对话不同，Agent能主动规划和执行多步骤任务。\n\n核心架构（4要素）：\n1. 大脑(Brain/LLM)：推理、规划、决策\n2. 记忆(Memory)：短期(对话上下文)+长期(向量数据库/知识图谱)\n3. 工具(Tools)：搜索、代码执行、API调用、文件操作等\n4. 规划(Planning)：任务分解、反思、自我修正\n\n工作原理：\n用户目标 -> 任务规划(分解子任务) -> 选择工具 -> 执行 -> 观察结果 -> 反思 -> 调整 -> 继续直到完成\n\n常见模式：\n- ReAct：推理(Reasoning)+行动(Acting)循环\n- Plan-and-Execute：先规划再执行\n- Reflection：执行后反思改进\n- Multi-Agent：多个Agent分工协作\n\n主流Agent框架：LangChain Agent、AutoGPT、CrewAI、AutoGen、MetaGPT、Dify。",
+    "tags": [
+      "Agent",
+      "架构",
+      "ReAct",
+      "规划",
+      "工具调用"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "AI Agent开发",
+    "question": "ReAct 模式是什么？为什么它是 Agent 的基础？",
+    "answer": "ReAct(Reasoning + Acting) 让 LLM 交替生成推理步骤和行动步骤，在推理时获取外部信息。\n\n核心循环：\n1. Thought(思考)：分析当前状态和目标，决定下一步做什么\n2. Action(行动)：选择并调用工具，传入参数\n3. Observation(观察)：获取工具返回的结果\n4. 回到步骤1，直到得出最终答案\n\n为什么重要：\n- 推理+行动分离，比单纯CoT多了获取信息的能力\n- 行动结果可以纠正推理错误\n- 可解释性强(能看到每一步的思考过程)\n\n改进版：\n- Self-Reflective ReAct：加入反思步骤\n- Plan-Act-Observe-Reflect：先计划再行动\n\n实现工具：LangChain AgentExecutor、OpenAI Function Calling + 循环控制。\n\n局限：长链容易偏离目标、错误积累、Token消耗大。",
+    "tags": [
+      "ReAct",
+      "Agent",
+      "推理",
+      "行动",
+      "LangChain"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "AI Agent开发",
+    "question": "Multi-Agent 多智能体系统的设计模式",
+    "answer": "Multi-Agent 系统由多个专业Agent组成，分工协作解决复杂任务。\n\n常见架构模式：\n1. 层级式(Hierarchical)：管理者Agent分配任务给子Agent\n2. 流水线式(Sequential)：Agent按顺序处理，前一个输出=后一个输入\n3. 辩论式(Debate)：多个Agent从不同角度讨论，达成共识\n4. 竞争式(Competitive)：多个Agent生成结果，评委选出最佳\n5. 协作式(Collaborative)：Agent之间通过消息交换协作\n\n主要框架：\n- AutoGen(Microsoft)：定义Agent角色和交互模式\n- CrewAI：角色扮演团队协作\n- MetaGPT：模拟软件公司(SOP规范)\n- LangGraph：有状态图编排\n\n挑战：\n- 通信协议设计：Agent间如何交换信息\n- 任务分配：谁做什么\n- 冲突解决：不同Agent意见不一致\n- 成本控制：多个Agent多次调用LLM费用高\n\n应用场景：代码生成(分析师+架构师+开发+测试)、研究辅助、复杂客服。",
+    "tags": [
+      "Multi-Agent",
+      "多智能体",
+      "AutoGen",
+      "CrewAI",
+      "LangGraph"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "AI Agent开发",
+    "question": "Agent 的记忆系统如何设计？",
+    "answer": "Agent的记忆系统让Agent在多轮对话和长任务中保持上下文，积累经验。\n\n三种记忆：\n1. 感知记忆(Sensory)：当前对话上下文，类似工作记忆，窗口有限\n2. 短期记忆(Short-term)：本次会话的历史，用滑动窗口+摘要压缩\n3. 长期记忆(Long-term)：跨会话的知识，向量数据库+知识图谱\n\n实现方式：\n- 对话历史：存完整对话，用滑动窗口限制长度\n- 摘要记忆：定期总结对话要点，减少token占用\n- 向量记忆：将关键信息embedding后存向量库，按需检索\n- 反思记忆：定期反思生成高层见解(Reflexion论文)\n- 混合记忆：短对话+摘要+向量检索三合一\n\n记忆管理策略：\n- 重要性评分：重要的记忆保留更久\n- 时效性衰减：最近的记忆权重更高\n- 去重合并：相似记忆合并\n\nLangChain Memory模块：Buffer/Summary/VectorStore/ConversationKG 等。",
+    "tags": [
+      "记忆",
+      "Memory",
+      "向量存储",
+      "摘要",
+      "上下文"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "AI Agent开发",
+    "question": "如何实现 Agent 的工具调用安全？",
+    "answer": "Agent 调用外部工具存在安全风险，必须建立防护机制。\n\n安全策略：\n1. 沙箱执行：代码在Docker/VM沙箱中运行\n2. 权限最小化：工具只能访问必要的资源\n3. 人工审批(Human-in-the-loop)：敏感操作(发邮件/删除/支付)需确认\n4. 输入/输出验证：校验工具参数和返回值\n5. 速率限制：防止工具被滥用\n6. 审计日志：记录所有工具调用\n\n代码执行安全：\n- 隔离环境(容器/子进程)\n- 超时限制(最长执行时间)\n- 内存限制\n- 网络限制(禁止外连或白名单)\n- 禁用危险模块(os/subprocess/socket)\n\nAPI调用安全：\n- Token不泄露(不用明文存API Key)\n- 请求日志脱敏\n- 异常处理避免暴露内部信息\n\n实现工具：Guardrails、LMQL、NeMo Guardrails 等安全护栏。",
+    "tags": [
+      "安全",
+      "沙箱",
+      "Human-in-the-loop",
+      "工具调用"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "AI Agent开发",
+    "question": "Plan-and-Execute vs ReAct 两种 Agent 模式的对比",
+    "answer": "Plan-and-Execute：先制定完整计划，再逐步执行。\n- 优点：全局视野、避免局部最优\n- 缺点：计划可能不符合实际情况\n- 适用：确定性强的长任务(文档写作、代码重构)\n\nReAct：思考一步做一步，动态调整。\n- 优点：灵活，能根据反馈调整\n- 缺点：缺乏全局规划，可能偏离目标\n- 适用：不确定性高、需探索的任务\n\n混合模式(Plan-React-Execute)：\n1. 高层规划：分解为几个大阶段\n2. 每个阶段内用ReAct灵活执行\n3. 完成一个阶段后审视调整后续计划\n\n框架支持：\n- LangGraph：有状态图，可自定义流程\n- Semantic Kernel(MS)：Planner生成计划\n- BabyAGI：经典的Plan-Prioritize-Execute循环\n\n选型取决于任务特性：确定性强用Plan，探索性强用ReAct，复杂任务两者结合。",
+    "tags": [
+      "Plan-and-Execute",
+      "ReAct",
+      "Agent模式",
+      "规划"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "AI Agent开发",
+    "question": "LangGraph 和 CrewAI 的使用场景和区别",
+    "answer": "LangGraph：用有向图定义Agent工作流，节点=处理步骤，边=流转条件。\n- 适合：复杂状态管理、多分支流程、循环+条件、需精确控制流程\n- 抽象层级：低，接近代码\n- 特点：checkpointing(断点恢复)、streaming、human-in-the-loop\n\nCrewAI：角色扮演式Multi-Agent框架，定义Agent角色/目标/工具/任务。\n- 适合：模拟团队协作、按角色分工\n- 抽象层级：高，声明式配置\n- 特点：角色系统、任务委派、顺序/层级流程\n\n选择建议：\n- 需要精确状态控制和复杂分支 -> LangGraph\n- 模拟团队协作、角色分工 -> CrewAI\n- 简单线性Agent -> LangChain Agent\n- 研究探索 -> AutoGen(Microsoft)\n- 快速原型 -> Dify/Coze 低代码平台\n\n两者可结合：用CrewAI管理Agent角色，用LangGraph控制底层执行流程。",
+    "tags": [
+      "LangGraph",
+      "CrewAI",
+      "AutoGen",
+      "Multi-Agent",
+      "框架"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "AI Agent开发",
+    "question": "Agent 开发中如何做评测和监控？",
+    "answer": "Agent评测比普通LLM更难(多步推理+工具使用)。\n\n评测维度：\n1. 任务成功率：是否达成目标\n2. 效率：需要的步数/token数\n3. 工具使用准确率：是否选对工具\n4. 鲁棒性：不同初始条件的一致性\n5. 安全性：无危险操作\n\n评测方法：\n- Benchmark集：构建真实场景任务集\n- 自动评测：LLM-as-Judge打分\n- 轨迹分析：分析Agent每一步的质量\n- A/B对比：不同配置对比\n\n监控(Prompt/LLM Observability)：\n- 工具：LangSmith、LangFuse、Weights & Biases、Phoenix\n- 追踪：每次LLM调用的prompt/response/token/延迟\n- 告警：成功率下降/延迟异常/成本暴涨\n- 用户反馈：收集端到端满意度\n\n关键指标：任务完成率、幻觉率、平均步数、每任务成本、用户满意度。",
+    "tags": [
+      "评测",
+      "监控",
+      "Observability",
+      "LangSmith",
+      "LangFuse"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "AI Agent开发",
+    "question": "Agent 中的自我反思(Self-Reflection)机制",
+    "answer": "Self-Reflection让Agent在执行后审视结果，发现错误并修正，提升成功率。\n\n实现方式：\n1. Reflexion模式：执行->评估->反思(口头反馈)->重试\n2. Self-Critique：让LLM审查自己的输出，找出问题\n3. Self-Verification：生成答案后再生成验证问题\n4. Tree-of-Thoughts：回溯式探索多条路径\n\nReflexion(经典实现)：\n- Actor：执行任务的LLM\n- Evaluator：评估结果(成功/失败)\n- Self-Reflection：失败时分析原因，生成改进建议\n- 将反思存入长期记忆，后续任务参考\n\n实践要点：\n- 反思提示要具体：不是\"做得更好\"而是\"第3步应该先用搜索而非直接回答\"\n- 反思次数限制：避免无限反思消耗Token\n- 关键失败才反思：简单失败不需要深度反思\n- 存储反思经验：避免重复犯同样错误",
+    "tags": [
+      "Self-Reflection",
+      "Reflexion",
+      "自我修正",
+      "Tree-of-Thoughts"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "AI Agent开发",
+    "question": "如何构建一个代码生成 Agent？",
+    "answer": "代码生成 Agent 能理解需求、编写代码、测试、调试修复。\n\n典型流程：\n1. 需求分析：理解用户输入，明确功能/约束\n2. 规划：拆解为模块/文件结构\n3. 编码：逐个模块生成代码\n4. 测试：运行代码，捕获错误\n5. 调试：分析错误，修正代码\n6. 迭代：重复4-5直到通过\n7. 文档：生成README/注释\n\n工具集：\n- 文件操作：读/写/搜索代码\n- Shell执行：运行命令/测试\n- Linter：代码规范检查\n- Git操作：版本控制\n- 搜索引擎：查文档\n\n主流方案：\n- SWE-Agent：专门修复GitHub Issue\n- OpenDevin(OpenHands)：开源AI软件工程师\n- Devin(Cognition)：商业AI程序员\n- Cursor/Copilot：IDE内嵌\n\n关键挑战：复杂逻辑推理、长上下文管理、测试覆盖率、安全执行。",
+    "tags": [
+      "代码生成",
+      "SWE-Agent",
+      "Devin",
+      "编程Agent"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "Python",
+    "question": "Python 中的装饰器原理及应用",
+    "answer": "装饰器(Decorator)是在不修改原函数代码的情况下增加功能的语法糖。本质是一个接受函数、返回新函数的高阶函数。\n\n原理：@decorator 等价于 func = decorator(func)。\n\n常用装饰器：\n- @staticmethod/@classmethod/@property：内置装饰器\n- @app.route()：Flask路由\n- @lru_cache：函数结果缓存\n- @login_required：认证检查\n- @retry：自动重试\n\n带参数装饰器：三层嵌套函数，外层接收参数、中层接收函数、内层包装逻辑。\n\n保留元信息：用 @functools.wraps(func) 保留原函数的 __name__/__doc__。\n\n应用：日志、计时、缓存、权限校验、参数校验、重试机制。",
+    "tags": [
+      "装饰器",
+      "Decorator",
+      "@wraps",
+      "高阶函数"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "Python",
+    "question": "Python 的 GIL 是什么？对多线程有什么影响？",
+    "answer": "GIL(Global Interpreter Lock)是CPython的全局解释器锁，同一时刻只有一个线程执行Python字节码。\n\n影响：\n- CPU密集型：多线程无效(甚至更慢，有切换开销)\n- IO密集型：多线程有效(IO操作会释放GIL)\n\n解决方案：\n1. 多进程：multiprocessing 模块，各进程独立GIL\n2. 异步编程：asyncio 协程，单线程高并发IO\n3. C扩展：用C写的扩展可以主动释放GIL\n4. 其他解释器：Jython(无GIL)、PyPy(有GIL但有JIT优化)\n5. Python 3.13：引入可选的无GIL模式\n\nIO密集型：线程池 ThreadPoolExecutor (4-8线程够用)\nCPU密集型：进程池 ProcessPoolExecutor (进程数=CPU核心数)",
+    "tags": [
+      "GIL",
+      "多线程",
+      "多进程",
+      "asyncio",
+      "全局解释器锁"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "Python",
+    "question": "asyncio 异步编程的原理和最佳实践",
+    "answer": "asyncio 用事件循环(Event Loop)+协程(Coroutine)实现单线程高并发。\n\n核心概念：\n- 协程：async def 定义的函数，await 挂起，事件循环调度\n- 任务：asyncio.create_task() 并发执行协程\n- Future：表示异步操作的最终结果\n\n并发模式：\n- asyncio.gather()：并发执行，等全部完成\n- asyncio.wait()：更灵活的并发控制\n- asyncio.as_completed()：按完成顺序处理\n\n最佳实践：\n1. 不要混用 asyncio 和 time.sleep(用 await asyncio.sleep)\n2. 不要阻塞事件循环(不要同步IO)\n3. 用 async with/async for 管理异步资源\n4. 合理控制并发数(Semaphore/连接池)\n5. 异常用 try/except 包住\n\nFastAPI：基于 Starlette+asyncio，用 async def 或 def(线程池)写端点。",
+    "tags": [
+      "asyncio",
+      "协程",
+      "事件循环",
+      "async",
+      "await"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "Python",
+    "question": "Python 中的上下文管理器(with 语句)",
+    "answer": "上下文管理器确保资源在使用后被正确释放，通过 with 语句使用。\n\n实现方式：\n1. __enter__/__exit__：类实现这两个方法\n2. @contextmanager：生成器函数+yield实现\n3. contextlib.closing：包装close方法\n\n__exit__ 参数：(exc_type, exc_val, exc_tb)，返回True可抑制异常。\n\n常见用途：\n- 文件操作：with open() as f\n- 数据库连接：with db.session()\n- 锁：with threading.Lock()\n- 临时改变：with redirect_stdout()\n- 计时器：with timer()\n\n嵌套上下文：with A() as a, B() as b (Python 3.1+)\n异步上下文管理器：async with (__aenter__/__aexit__)",
+    "tags": [
+      "上下文管理器",
+      "with",
+      "contextmanager",
+      "资源管理"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "Python",
+    "question": "Python 的生成器(Generator)和迭代器(Iterator)",
+    "answer": "迭代器：实现 __iter__ 和 __next__ 的对象，支持惰性取值。\n生成器：用 yield 创建迭代器的简洁方式，状态自动保存和恢复。\n\n生成器优势：\n1. 内存效率：惰性生成，不一次加载全部数据\n2. 代码简洁：不用手动维护状态\n3. 无限序列：可表示无限流\n\nyield from：委托给子生成器，简化嵌套生成器。\n\n生成器表达式：(x for x in range(1000)) 类似列表推导但返回生成器。\n\n应用场景：\n- 处理大文件：逐行读取不占内存\n- 流式处理：管道式数据转换\n- 无限序列：斐波那契序列生成\n- 异步生成器：async yield 流式数据\n\n注意：生成器只能遍历一次，遍历完为空。",
+    "tags": [
+      "生成器",
+      "Generator",
+      "yield",
+      "迭代器",
+      "惰性"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "Python",
+    "question": "Python 中的类型提示(Type Hints)和 Pydantic",
+    "answer": "Type Hints(Python 3.5+)：在变量/参数/返回值上标注类型，运行时不影响，用于静态检查和IDE提示。\n\n常用标注：int, str, list[str], dict[str, int], Optional[str], Union[int, str], Literal[\"a\",\"b\"], TypedDict。\n\nPydantic：基于Type Hints的数据校验库，FastAPI的基础。\n- BaseModel：定义数据模型\n- 自动校验：类型转换+规则验证\n- JSON序列化/反序列化\n- from_attributes=True：ORM模式兼容\n- Field()：设置默认值、校验规则、描述\n\nPydantic vs dataclass：\n- Pydantic：强校验、序列化、适合API\n- dataclass：轻量、适合内部数据传递\n\n最佳实践：新项目全面用Type Hints+mypy检查，API用Pydantic定义请求/响应模型。",
+    "tags": [
+      "Type Hints",
+      "Pydantic",
+      "mypy",
+      "类型检查"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "Python",
+    "question": "Python 依赖管理和虚拟环境：pip/poetry/uv",
+    "answer": "pip：官方包管理，requirements.txt 管理依赖。pip freeze > requirements.txt。缺点：无依赖锁定、无环境隔离。\n\n虚拟环境：\n- venv(Python内置)：创建隔离环境\n- virtualenv：功能更强的venv\n- conda：同时管理Python版本和包\n\nPoetry：现代依赖管理+打包工具。\n- pyproject.toml 定义依赖(松版本)\n- poetry.lock 锁定精确版本\n- 自动解决依赖冲突\n- 内置虚拟环境管理\n\nuv(Rust实现)：超快的pip替代品。\n- pip install -> uv pip install (10-100x faster)\n- 内置虚拟环境\n- uv sync：类似 npm install\n\n推荐：新项目用 Poetry 或 uv。",
+    "tags": [
+      "pip",
+      "Poetry",
+      "uv",
+      "venv",
+      "依赖管理"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "Python",
+    "question": "FastAPI 的核心特性和中间件机制",
+    "answer": "FastAPI 是高性能异步Web框架，基于Starlette和Pydantic。\n\n核心特性：\n1. 自动API文档：/docs(Swagger)+/redoc\n2. 类型安全：Pydantic自动校验和序列化\n3. 异步支持：async def + await\n4. 依赖注入：Depends() 声明式依赖\n5. 中间件：请求/响应处理管道\n6. 后台任务：BackgroundTasks\n7. WebSocket/GraphQL支持\n\n中间件：@app.middleware(\"http\") 装饰器，或 add_middleware()。\n- CORS中间件：处理跨域\n- 认证中间件：验证Token\n- 日志中间件：请求日志\n- 限流中间件：SlowAPI\n\n生命周期：@app.on_event(\"startup\"/\"shutdown\") 或 lifespan async context manager。\n\n性能：接近Node.js/Go，比Flask/Django快几十倍。",
+    "tags": [
+      "FastAPI",
+      "异步",
+      "Pydantic",
+      "中间件",
+      "依赖注入"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "系统设计",
+    "question": "如何设计一个短链接系统（如 TinyURL）？",
+    "answer": "短链接系统将长URL转换为短URL，访问短链接时重定向到原始URL。\n\n核心需求：\n- 功能：生成短链、重定向、可设过期时间\n- 非功能：低延迟(<100ms)、高可用、支持海量URL(百亿级)\n\n设计要点：\n1. 短码生成算法：\n   - Hash法：MD5/SHA256->Base62编码->取前7位(冲突概率低)\n   - 自增ID法：分布式ID(雪花算法)->Base62编码\n2. 存储：长->短映射存NoSQL(Redis/DynamoDB)，短->长映射存KV存储\n3. 缓存：热门短链用Redis缓存，减少DB压力\n4. 重定向：301(永久)让浏览器缓存，302(临时)可统计\n5. 限流/防滥用：限制单用户生成频率\n6. 过期清理：定时任务或懒删除\n\n估算：100B条URL=100G(ID=100B,8字节*2(双向映射))->轻松装一台服务器。",
+    "tags": [
+      "短链接",
+      "系统设计",
+      "分布式ID",
+      "Base62",
+      "缓存"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "系统设计",
+    "question": "如何设计一个实时聊天系统（如微信/WhatsApp）？",
+    "answer": "实时聊天系统核心能力：消息可靠投递、低延迟、离线消息、群聊。\n\n架构设计：\n1. 通信协议：WebSocket(长连接)实现服务端推送\n2. 消息流程：发送->消息服务->存储->推送->接收确认(ACK)\n3. 消息存储：\n   - 热数据(最近消息)：Redis sorted set\n   - 冷数据：MySQL分表(按用户ID)或Cassandra\n   - 媒体文件：对象存储(OSS/S3)+CDN\n4. 离线消息：用户离线时存Redis，上线后批量推送\n5. 群聊：消息扩散到所有群成员队列，大群(>1000人)用消息队列异步扩散\n\n关键挑战：\n- 消息有序性：Lamport时间戳/向量时钟\n- 已读/未读：每条消息存已读状态(耗写，需权衡)\n- 多端同步：每个设备独立时间线+增量同步\n\n技术栈：WebSocket、Redis、Kafka、MySQL/Cassandra、CDN。",
+    "tags": [
+      "聊天系统",
+      "WebSocket",
+      "实时通讯",
+      "消息推送",
+      "系统设计"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "系统设计",
+    "question": "如何设计一个分布式唯一 ID 生成器（雪花算法）？",
+    "answer": "分布式ID要求：全局唯一、趋势递增(便于索引)、高性能、可用。\n\n雪花算法(Snowflake) 64位 ID 结构：\n1. 1位：未使用(符号位)\n2. 41位：毫秒时间戳(69年)\n3. 10位：工作机器ID(1024节点)\n4. 12位：序列号(4096/ms)\n\n每毫秒可生成4096个ID，QPS可达百万级。\n\n其他方案：\n- 数据库自增：简单但单点瓶颈\n- 号段模式(Leaf)：一次取一批ID分配到内存\n- Redis INCR：单线程原子操作，快\n- UUID v7：时间排序+随机，适合数据库主键\n- ULID：26字符，时间排序，URL安全\n\n时钟回拨处理：\n- 等待：等到追上上次时间\n- 备用：换备用workerId\n- 抛异常：拒绝服务直到恢复\n\n生产推荐：Leaf(美团开源)、Snowflake变种、UUID v7。",
+    "tags": [
+      "Snowflake",
+      "分布式ID",
+      "雪花算法",
+      "Leaf",
+      "UUID"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "系统设计",
+    "question": "如何设计一个分布式限流系统？",
+    "answer": "限流(Rate Limiting)保护系统不被过载，保证服务可用性。\n\n常用算法：\n1. 固定窗口：简单但边界突刺问题\n2. 滑动窗口：精确但内存占用高\n3. 令牌桶(Token Bucket)：匀速生成令牌，支持突发\n4. 漏桶(Leaky Bucket)：恒定速率流出，削峰填谷\n5. 滑动日志：最精确但计算开销大\n\n分布式限流：\n- 单机：Guava RateLimiter(Java)、令牌桶内存实现\n- 分布式：Redis+Lua脚本(原子性)\n  - 滑动窗口：zset存储时间戳\n  - 令牌桶：hash存储令牌数+时间\n\n多级限流：\n- 网关层(Nginx/API Gateway)：全局QPS限流\n- 服务层：按用户/IP/API Key限流\n- 业务层：按业务规则限流(如秒杀防超卖)\n\n熔断降级配合：限流返回429+降级策略(排队/验证码/提示稍后再试)。",
+    "tags": [
+      "限流",
+      "Rate Limiting",
+      "令牌桶",
+      "漏桶",
+      "Redis"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "系统设计",
+    "question": "什么是 CAP 定理？在分布式系统中如何权衡？",
+    "answer": "CAP定理：一个分布式系统无法同时满足以下三项：\n- C(Consistency)一致性：所有节点同一时刻看到相同数据\n- A(Availability)可用性：每个请求都能获得响应(非错误)\n- P(Partition Tolerance)分区容错：网络分区时系统仍可工作\n\n三者只能同时满足两项，P 在网络环境中不可避免，因此实际选择：\nCP(一致+分区)：牺牲可用性，如ZooKeeper、etcd（Leader选举期间不可用）\nAP(可用+分区)：牺牲一致性，如Cassandra、DynamoDB（最终一致性）\n\nACID vs BASE：\nACID(传统关系型)：强一致性\nBASE(分布式)：Basically Available(基本可用)+Soft State(软状态)+Eventually Consistent(最终一致性)\n\n实际上不可能完全放弃P(网络不可靠)，所以现实是CP或AP的选择。\n\n工程中：核心数据CP(订单/支付)；用户配置AP(可短暂不一致)。",
+    "tags": [
+      "CAP",
+      "分布式",
+      "一致性",
+      "可用性",
+      "分区容错"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "系统设计",
+    "question": "缓存穿透、缓存击穿、缓存雪崩的区别和解决方案",
+    "answer": "缓存穿透：查询不存在的数据，绕过缓存直达DB。\n- 解决：布隆过滤器(Bloom Filter)预判、空值缓存(短TTL)、参数校验\n\n缓存击穿：热点key过期瞬间大量请求打到DB。\n- 解决：互斥锁(只让一个请求查DB重建)、永不过期(逻辑过期+异步刷新)、预热\n\n缓存雪崩：大量key同时过期，DB压力暴增。\n- 解决：过期时间加随机值、多级缓存(本地+Redis)、限流降级、集群高可用(Redis Cluster/Sentinel)\n\n缓存一致性：\n- 先更新DB再删缓存(Cache Aside)\n- 延迟双删\n- Canal+BINLOG异步更新\n\n大型项目中缓存是标配：热点数据预热加载、定期巡检缓存健康度。",
+    "tags": [
+      "缓存穿透",
+      "缓存击穿",
+      "缓存雪崩",
+      "布隆过滤器",
+      "缓存一致性"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "系统设计",
+    "question": "如何设计一个 API 网关？",
+    "answer": "API Gateway 是微服务架构的入口，统一处理跨切面关注点。\n\n核心功能：\n1. 路由转发：URL->后端服务映射，支持动态路由\n2. 认证鉴权：JWT验证/API Key/OAuth2\n3. 限流熔断：令牌桶算法+断路器\n4. 负载均衡：轮询/最少连接/一致性哈希\n5. 协议转换：HTTP->gRPC/WebSocket\n6. 请求聚合：一个前端请求聚合多个后端服务\n7. 日志监控：请求日志+指标采集\n\n技术选型：\n- Kong：Nginx+Lua，插件丰富\n- APISIX：高性能(基于Nginx/OpenResty)，云原生\n- Envoy+Istio：服务网格Sidecar模式\n- Spring Cloud Gateway：Java生态\n- Nginx+Lua自研：简单场景\n\n高可用：\n- 多实例部署，前面加LB\n- 配置热更新(不重启)\n- 健康检查+自动剔除故障节点",
+    "tags": [
+      "API Gateway",
+      "网关",
+      "微服务",
+      "Kong",
+      "限流"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "系统设计",
+    "question": "如何设计一个秒杀系统？",
+    "answer": "秒杀系统核心挑战：瞬时高并发(万级QPS)、防止超卖、公平性。\n\n架构分层：\n1. 前端层：\n   - 静态化：CDN缓存秒杀页面\n   - 防作弊：按钮防重复点击、验证码\n2. 网关层：\n   - 限流：Nginx limit_conn/limit_req\n   - 黑名单：拦截异常IP/用户\n3. 服务层：\n   - 排队：消息队列缓冲请求\n   - 库存扣减：Redis DECR原子操作\n   - 下单：成功后发MQ异步创建订单\n4. 数据层：\n   - 热点数据缓存(Redis Cluster)\n   - 库存预扣减+补偿机制\n\n关键策略：\n- 动静分离：页面缓存CDN，只请求动态库存接口\n- 请求削峰：答题/验证码拉长时间窗口\n- 库存扣减：Redis lua脚本原子操作，DB最终扣减\n- 限购：用户/设备维度限制购买次数\n- 兜底方案：限流->排队->降级->熔断\n\n压测：提前用JMeter/Locust模拟真实流量找瓶颈。",
+    "tags": [
+      "秒杀",
+      "高并发",
+      "Redis",
+      "削峰",
+      "库存扣减"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "Next.js",
+    "question": "Next.js App Router 和 Pages Router 的区别",
+    "answer": "App Router(Next.js 13+)是新的路由系统，与Pages Router有很大不同。\n\n| 特性 | Pages Router | App Router |\n|------|-------------|------------|\n| 路由文件 | pages/xxx.tsx | app/xxx/page.tsx |\n| 布局 | _app.tsx包所有 | layout.tsx嵌套布局 |\n| 数据获取 | getServerSideProps/getStaticProps | async component+fetch |\n| 组件类型 | 全客户端 | 默认Server Component |\n| 加载状态 | 手动处理 | loading.tsx(Suspense) |\n| 错误处理 | _error.tsx | error.tsx(ErrorBoundary) |\n| 中间件 | middleware.ts | middleware.ts(增强) |\n\nApp Router优势：Server Components减少客户端JS、嵌套布局减少重渲染、流式渲染(Streaming)、内置SEO优化。\n\n迁移建议：新项目用App Router，老项目可以增量迁移。",
+    "tags": [
+      "Next.js",
+      "App Router",
+      "Pages Router",
+      "Server Components"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "Next.js",
+    "question": "Next.js 中的 Server Components(RSC) 原理",
+    "answer": "React Server Components在服务端渲染，零JS发送到客户端，减少客户端bundle体积。\n\n工作原理：\n1. 服务端渲染RSC为特殊JSON格式(RSC Payload)\n2. 客户端根据流数据增量渲染UI\n3. RSC不能使用useState/useEffect/onClick等交互API\n\n使用规则：\n- 默认组件是Server Component\n- 需要交互时加 use client 指令\n- Server Component可以import Client Component\n- Client Component不能直接import Server Component(但可通过children传)\n\n适用场景：\n- 数据获取和展示\n- 访问数据库/文件系统\n- 保持敏感信息在服务端(不暴露给客户端)\n- 依赖大型npm包(不下发给浏览器)\n\nRSC+Streaming SSR：先渲染静态壳->逐个流式传送异步组件HTML。",
+    "tags": [
+      "RSC",
+      "Server Components",
+      "Next.js",
+      "Streaming"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "Next.js",
+    "question": "Next.js 的渲染策略：SSG/SSR/ISR/CSR 如何选择？",
+    "answer": "SSG(Static Site Generation)：构建时生成静态HTML。适合：博客、文档、营销页。\nSSR(Server-Side Rendering)：每次请求动态渲染。适合：个性化内容、实时数据。\nISR(Incremental Static Regeneration)：SSG+按需重新生成。适合：电商商品页、内容更新较慢的页面。\nCSR(Client-Side Rendering)：完全在客户端渲染。适合：后台管理、登录后应用。\n\n选择策略(由外到内)：\n1. 页面能否在构建时预渲染？-> SSG\n2. 内容更新频率高但不需要秒级实时？-> ISR + revalidate\n3. 需要每次请求最新数据？-> SSR\n4. 高度交互/不需要SEO？-> CSR\n\nApp Router中：\n- SSG: 默认行为(不加cache配置)\n- SSR: cookies()/headers()或cache:no-store\n- ISR: fetch next.revalidate或export const revalidate",
+    "tags": [
+      "SSG",
+      "SSR",
+      "ISR",
+      "CSR",
+      "渲染策略"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "Next.js",
+    "question": "Next.js 中间件(Middleware)的使用场景",
+    "answer": "Next.js Middleware在请求到达页面/API之前执行，可以做路由层面的逻辑。\n\n位置：项目根目录 middleware.ts\n\n配置：export const config = { matcher: [\"/dashboard/:path*\", \"/api/:path*\"] }\n\n使用场景：\n1. 认证检查：未登录重定向到login\n2. 国际化：根据Accept-Language/geo重定向\n3. A/B测试：按比例分配到不同页面变体\n4. Bot防护：检测并拦截爬虫\n5. 请求重写：旧URL重定向到新URL\n6. 响应头设置：CSP/安全头\n\n限制：\n- 运行在Edge Runtime(有限API)\n- 不能直接访问数据库(需通过fetch调用API)\n- 执行时间最多30秒\n\n与API Route鉴权的区别：Middleware是路由级别(轻量)，API Route鉴权是业务级别。",
+    "tags": [
+      "Middleware",
+      "Edge Runtime",
+      "认证",
+      "国际化"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "Next.js",
+    "question": "Next.js 打包优化和性能调优",
+    "answer": "性能优化策略：\n1. 代码分割：\n   - 动态导入：dynamic(() => import(\"./Heavy\"))\n   - 路由级自动分割：每个页面单独chunk\n2. 图片优化：\n   - next/image：自动WebP/AVIF、懒加载、响应式尺寸\n   - 远程图片配置domains\n3. 字体优化：\n   - next/font：自动内联字体CSS、无FOUT/FOIT\n4. 打包分析：\n   - @next/bundle-analyzer：可视化bundle组成\n   - 找出大模块并优化(lodash->lodash-es,tree-shaking)\n5. Server Components：\n   - 默认服务端组件减少客户端JS\n   - 只标记交互组件为use client\n6. 缓存策略：\n   - fetch缓存(stale-while-revalidate)\n   - 静态生成+ISR减少服务端负载\n7. CDN部署：Vercel边缘网络自动优化",
+    "tags": [
+      "Next.js",
+      "性能优化",
+      "打包",
+      "图片优化",
+      "CDN"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "Vue.js",
+    "question": "Vue 3 响应式系统的原理（Proxy vs Object.defineProperty）",
+    "answer": "Vue 3用ES6 Proxy代替Vue 2的Object.defineProperty实现响应式。\n\nVue 2(defineProperty)局限：\n- 无法检测属性添加/删除(Vue.set/Vue.delete)\n- 无法检测数组索引赋值和length变化\n- 需要递归遍历所有属性(初始化性能开销)\n- 不能拦截Map/Set\n\nVue 3(Proxy)优势：\n- 拦截13种操作(get/set/has/deleteProperty等)\n- 原生支持数组索引和length\n- 懒代理(只在访问时递归代理深层对象)\n- 支持Map/Set/WeakMap/WeakSet\n- 更好的性能(初始化快2x,内存减半)\n\nref vs reactive：ref包装基本类型(.value访问)；reactive包装对象(直接访问属性)。原理都是Proxy。",
+    "tags": [
+      "Vue3",
+      "Proxy",
+      "响应式",
+      "ref",
+      "reactive"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "Vue.js",
+    "question": "Vue 3 Composition API 和 Options API 的对比",
+    "answer": "Options API(Vue 2风格)：data/methods/computed/watch等选项按类型组织。\n- 优点：结构清晰，新手友好\n- 缺点：同一逻辑分散在不同选项中，复杂组件难以维护\n\nComposition API(Vue 3)：用setup()或script setup按逻辑组织代码。\n- 优点：逻辑复用(composables)、更好的TS支持、Tree-shaking友好\n- 缺点：上手曲线稍陡\n\nComposable：将逻辑提取为可复用函数(useXxx)，类似React Hooks。\n\nscript setup语法糖：自动暴露变量/函数给模板，defineProps/defineEmits无需引入。\n\n选择：新项目用Composition API+script setup；简单组件用Options API也没问题。",
+    "tags": [
+      "Vue3",
+      "Composition API",
+      "Options API",
+      "script setup"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "Vue.js",
+    "question": "Vue Router 路由守卫和动态路由",
+    "answer": "路由守卫控制导航行为（允许/拒绝/重定向）。\n\n全局守卫：beforeEach(认证检查)、beforeResolve、afterEach(页面统计)。\n路由独享守卫：beforeEnter在路由配置中定义。\n组件内守卫：beforeRouteEnter(进入前)、beforeRouteUpdate(参数变化)、beforeRouteLeave(离开前)。\n\n动态路由：路径参数/user/:id、addRoute运行时动态添加(权限路由)、removeRoute动态删除。\n\n权限控制：beforeEach检查token->获取用户菜单->addRoute动态注册路由。路由懒加载：component:()=>import(\"./User.vue\")。",
+    "tags": [
+      "Vue Router",
+      "路由守卫",
+      "动态路由",
+      "导航守卫"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "Vue.js",
+    "question": "Pinia 状态管理的核心概念",
+    "answer": "Pinia是Vue 3官方状态管理库(Vuex 5)，更简洁易用。\n\n核心概念：\n1. Store：defineStore(id, options)定义\n2. State：类似data，用ref/reactive\n3. Getters：类似computed，派生状态\n4. Actions：类似methods，支持异步\n\nvs Vuex优势：无需mutations(直接在actions中修改state)、完整TypeScript支持、无需嵌套模块(扁平化设计)、多个Store独立、支持Composition API风格。\n\n使用：store.count, store.double, store.inc()。直接修改是响应式的(无需commit mutation)。",
+    "tags": [
+      "Pinia",
+      "状态管理",
+      "Vuex",
+      "Store",
+      "Vue3"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "Vue.js",
+    "question": "Vue 3 的编译优化策略",
+    "answer": "Vue 3 编译器做了大量优化提升运行时性能。\n\n1. 静态提升(Hoist Static)：模板中静态节点提升到render函数外，不参与diff\n2. Patch Flags：标记动态绑定的类型(文本/class/style/props)，diff时只检查标记位\n3. Block Tree：将动态节点组织成block数组，diff跳过静态内容\n4. 靶向更新(Targeted Update)：只更新真正改变的节点\n\n编译时优化+运行时优化结合：Virtual DOM diff从O(n)降到O(动态节点数)，大量静态内容几乎零diff开销。\n\nVue 3.4新增：Vapor Mode(无Virtual DOM，直接编译为DOM操作)，性能接近原生。",
+    "tags": [
+      "Vue3",
+      "编译优化",
+      "Patch Flags",
+      "静态提升",
+      "Virtual DOM"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "安全性",
+    "question": "XSS 攻击的原理和防御措施",
+    "answer": "XSS(Cross-Site Scripting)跨站脚本攻击：攻击者注入恶意脚本到网页，在用户浏览器执行。\n\n三种类型：\n1. 存储型(Stored)：恶意脚本存到服务器(数据库/评论)，访问时执行\n2. 反射型(Reflected)：恶意脚本通过URL参数反射，诱导点击含恶意URL\n3. DOM型(DOM-based)：完全在客户端修改DOM，不经过服务器\n\n防御措施：\n1. 输出编码：HTML实体编码(< > & \" ')\n2. CSP(Content Security Policy)：限制脚本来源和inline脚本\n3. HttpOnly Cookie：Cookie不可被JS访问(document.cookie)\n4. 输入校验+净化：DOMPurify/Sanitize API\n5. 前端框架自动转义：React的JSX自动转义、Vue的{{ }}自动转义\n6. 使用v-html/dangerouslySetInnerHTML要格外小心",
+    "tags": [
+      "XSS",
+      "安全",
+      "CSP",
+      "跨站脚本",
+      "HttpOnly"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "安全性",
+    "question": "CSRF 攻击的原理和防御",
+    "answer": "CSRF(Cross-Site Request Forgery)跨站请求伪造：利用用户在已登录网站的凭证，诱导点击执行非本意操作。\n\n攻击流程：\n1. 用户登录 bank.com(获得Cookie)\n2. 访问恶意网站 evil.com\n3. evil.com中img/form自动向bank.com发起转账请求\n4. 浏览器自动带上bank.com的Cookie\n5. 银行以为是用户操作，执行转账\n\n防御措施：\n1. CSRF Token：页面中嵌入随机Token，请求时必须携带(传统方案)\n2. SameSite Cookie：SameSite=Strict/Lax 禁止跨站携带Cookie\n3. Referer/Origin检查：验证请求来源\n4. 双重Cookie验证：Cookie+自定义Header双重验证\n5. 关键操作二次验证：输入密码/验证码\n\nSameSite是主力：SameSite=Lax(默认)允许GET导航，SameSite=Strict完全禁止跨站。",
+    "tags": [
+      "CSRF",
+      "安全",
+      "SameSite",
+      "Token",
+      "跨站请求伪造"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "安全性",
+    "question": "HTTPS 和中间人攻击的防御",
+    "answer": "中间人攻击(MITM)：攻击者插入通信双方之间，窃听或篡改数据。\n\n攻击方式：\n- ARP欺骗：局域网中伪装为网关\n- DNS劫持：篡改DNS解析指向恶意IP\n- 伪造WiFi：公共WiFi钓鱼\n- SSL剥离：将HTTPS降级为HTTP\n\nHTTPS防御：\n1. 加密：TLS加密通信内容，中间人无法解密\n2. 身份验证：CA证书验证服务器身份\n3. 数据完整性：MAC验证，防止篡改\n\n额外措施：\n- HSTS(HTTP Strict Transport Security)：强制浏览器使用HTTPS\n- HPKP(证书公钥固定，已废弃)\n- Certificate Transparency：公开证书日志\n- DNSSEC：防止DNS劫持",
+    "tags": [
+      "HTTPS",
+      "MITM",
+      "中间人攻击",
+      "HSTS",
+      "TLS"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "安全性",
+    "question": "JWT 安全最佳实践",
+    "answer": "JWT(JSON Web Token)如果不当使用会有安全风险。\n\n安全实践：\n1. 选择强算法：RS256/ES256(非对称)优于HS256(对称)\n2. Token短期有效：Access Token 15-30分钟\n3. 刷新机制：Refresh Token存httpOnly Cookie(防XSS)\n4. 不存敏感信息：Payload是Base64编码(非加密)，任何人都能解码\n5. 验证所有声明：iss(签发者)、aud(接收方)、exp(过期)、nbf(生效时间)\n6. 限制算法：服务端白名单允许的alg\n7. 黑名单机制：退出登录时将Token加入黑名单(Redis)\n8. 传输安全：只在HTTPS中传输\n\n常见攻击：\n- alg:none攻击：伪造算法跳过验证\n- 密钥泄露：定期轮换密钥\n- 重放攻击：已注销Token被重用(用黑名单防)",
+    "tags": [
+      "JWT",
+      "安全",
+      "Token",
+      "认证",
+      "最佳实践"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "DevOps",
+    "question": "Docker 和 Kubernetes 的核心概念及关系",
+    "answer": "Docker：容器引擎，打包和运行容器。解决环境一致性问题。\nKubernetes(K8s)：容器编排平台，管理大规模容器的部署、扩缩容、服务发现、负载均衡。\n\nK8s核心概念：\n- Pod：最小部署单元(一个或多个容器的组合)\n- Service：为Pod提供稳定的网络访问(IP+端口，负载均衡)\n- Deployment：声明式管理Pod副本(滚动更新/回滚)\n- ConfigMap/Secret：配置和敏感信息管理\n- Ingress：HTTP路由和负载均衡\n- Namespace：资源隔离\n\n关系：Docker负责单个容器运行，K8s负责多容器集群管理。K8s用containerd/CRI-O等runtime，不一定需要Docker(1.24后已移除Dockershim)。\n\nHelm：K8s的包管理器，Chart模板化部署。",
+    "tags": [
+      "Docker",
+      "Kubernetes",
+      "容器",
+      "编排",
+      "K8s"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "DevOps",
+    "question": "CI/CD Pipeline 的设计和实现",
+    "answer": "CI/CD Pipeline自动化构建-测试-部署流程。\n\n典型Pipeline阶段：\n1. Checkout：拉取代码\n2. Lint：代码规范检查(ESLint/Pylint)\n3. Build：编译/打包\n4. Unit Test：单元测试(Jest/pytest)\n5. Security Scan：依赖漏洞扫描\n6. Build Image：构建Docker镜像\n7. Deploy Staging：部署到测试环境\n8. Integration Test：集成/E2E测试\n9. Manual Approve：人工审批(生产发布)\n10. Deploy Production：滚动更新/蓝绿/金丝雀\n11. Health Check：验证部署成功\n12. Rollback(失败时)：自动回滚\n\nGitHub Actions示例：\non: push to main -> jobs: lint/build/test/deploy\n\n关键实践：环境一致性(Docker)、不可变基础设施、失败自动回滚、部署策略(滚动/蓝绿/金丝雀)。",
+    "tags": [
+      "CI/CD",
+      "Pipeline",
+      "DevOps",
+      "GitHub Actions",
+      "部署"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "DevOps",
+    "question": "容器化部署策略：蓝绿部署 vs 滚动更新 vs 金丝雀发布",
+    "answer": "蓝绿部署(Blue-Green)：维护两套完整环境(蓝=当前,绿=新版)，切换流量。\n- 优点：秒级回滚(切回旧环境)、零停机\n- 缺点：资源翻倍\n\n滚动更新(Rolling Update)：逐个替换旧实例为新实例。\n- 优点：逐步替换、资源不变\n- 缺点：回滚慢(需逐个回滚)、短暂混合状态\n\n金丝雀发布(Canary)：新版本先发布给少量用户(5-10%)，验证无问题后逐步扩大。\n- 优点：风险最小、真实流量验证\n- 缺点：需要流量控制能力(Service Mesh/API Gateway)\n\n选择：\n- 非关键服务 -> 滚动更新(简单)\n- 关键服务有充足资源 -> 蓝绿\n- 高风险/大规模用户 -> 金丝雀\n\n实现：K8s滚动更新(Deployment默认)、Istio/Argo Rollouts(金丝雀)。",
+    "tags": [
+      "蓝绿部署",
+      "滚动更新",
+      "金丝雀发布",
+      "Kubernetes",
+      "部署策略"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "DevOps",
+    "question": "监控和可观测性的三大支柱",
+    "answer": "可观测性(Observability)三大支柱：\n\n1. Metrics(指标)：量化性能数据。\n- 工具：Prometheus(采集+存储)+Grafana(可视化)\n- 黄金指标：延迟(Latency)、流量(Traffic)、错误(Errors)、饱和度(Saturation)\n\n2. Logging(日志)：事件记录。\n- 工具：ELK(Elasticsearch+Logstash+Kibana)、Loki\n- 关键：结构化日志(JSON)、TraceID关联、集中存储+检索\n\n3. Tracing(链路追踪)：请求在分布式系统中的完整路径。\n- 工具：Jaeger、Zipkin、OpenTelemetry\n- 关键：Span(单次调用)+Trace(完整链路)+上下文传播(TraceID)\n\n三者结合：\n- 指标发现异常(延迟飙升)->链路追踪定位慢服务->日志查看具体错误\n- 用TraceID串联所有层级的日志\n\nOpenTelemetry：统一标准，一次埋点，多种后端。",
+    "tags": [
+      "可观测性",
+      "Prometheus",
+      "Grafana",
+      "链路追踪",
+      "OpenTelemetry"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "CSS",
+    "question": "CSS 动画：transition vs animation vs @keyframes",
+    "answer": "transition：简单过渡，属性变化时自动动画。transition: property duration timing-function delay。适合hover效果。\n\nanimation+@keyframes：复杂动画，定义多个关键帧。animation: name duration timing-function delay iteration-count direction fill-mode。适合循环动画/多步骤动画。\n\n性能考虑：\n- 只动画 transform 和 opacity(跳过Layout/Paint，只Composite)\n- 避免动画 width/height/top/left(触发Layout)\n- 用 will-change 提前告知浏览器(但不要滥用)\n- 用 requestAnimationFrame 做JS动画\n\nCSS动画 vs JS动画：\n- CSS适合简单过渡和循环动画(GPU加速，性能好)\n- JS适合复杂交互、物理引擎、需要暂停/控制的场景\n\n工具：Animate.css(Framer Motion的CSS版)、tailwindcss-animate。",
+    "tags": [
+      "CSS动画",
+      "transition",
+      "animation",
+      "keyframes",
+      "GPU加速"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "CSS",
+    "question": "CSS 变量(Custom Properties)的使用和最佳实践",
+    "answer": "CSS变量以--开头声明，用var()引用，支持继承和fallback。\n\n声明：:root { --primary: #6366f1; --spacing: 16px; }\n使用：color: var(--primary, #fallback);\n\n优势：\n- 动态更新：JS修改CSS变量自动更新所有使用处\n- 主题切换：data-theme=\"dark\"时覆盖变量值\n- 响应式：@media中重新定义变量\n- 作用域控制：组件内定义局部变量\n\n与Tailwind CSS结合：\n<script> --tw-ring-color: var(--brand); --header-height: 64px; </script>\n\nvs 预处理器变量(Sass/Less)：\n- Sass变量编译时确定，CSS变量运行时动态\n- CSS变量可被JS读写，Sass变量不能\n- CSS变量受CSS层叠影响(继承)，Sass变量不继承\n\n主题切换实现：:root.dark { --bg: #000; --text: #fff; }",
+    "tags": [
+      "CSS变量",
+      "Custom Properties",
+      "主题切换",
+      "var()"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "CSS",
+    "question": "CSS Container Queries 容器查询",
+    "answer": "Container Queries 根据容器尺寸而非视口尺寸应用样式，解决组件内响应式问题。\n\n基本语法：\n.container { container-type: inline-size; container-name: card; }\n@container card (min-width: 400px) { .title { font-size: 1.5rem; } }\n\nvs Media Queries：\n- @media：基于视口宽度，适合页面级布局\n- @container：基于父容器宽度，适合组件级响应\n- 同一个组件在不同容器中显示不同样式\n\n使用场景：\n- 可复用组件(卡片在侧边栏vs主内容区显示不同)\n- 动态布局(拖拽调整面板宽度)\n- 组件库(组件自适应父容器)\n\n浏览器支持：Chrome 105+, Safari 16+, Firefox 110+。与CSS Nesting配合使用更简洁。",
+    "tags": [
+      "Container Queries",
+      "容器查询",
+      "响应式",
+      "CSS"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "网络",
+    "question": "WebSocket 的原理和使用场景",
+    "answer": "WebSocket 是HTML5全双工通信协议，基于TCP，通过HTTP升级建立持久连接。\n\n握手过程：\n1. 客户端发送HTTP Upgrade请求(Upgrade: websocket) \n2. 服务端返回101 Switching Protocols\n3. TCP连接保持，双向通信\n\nvs HTTP：\n- HTTP：请求-响应，半双工\n- WebSocket：推+拉，全双工，低延迟\n- HTTP/2 Server Push是单向的，WebSocket是双向\n\nSocket.IO：WebSocket上层库，自动降级(长轮询)、自动重连、房间/命名空间。\n\n使用场景：实时聊天、协作编辑、实时数据推送(股价/体育比分)、游戏、在线IDE。\n\n注意：WebSocket连接不自动携带Cookie(需手动发送Token认证)、需处理断线重连、需心跳保活(ping/pong)。",
+    "tags": [
+      "WebSocket",
+      "Socket.IO",
+      "全双工",
+      "实时通讯"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "网络",
+    "question": "DNS 解析过程详解",
+    "answer": "DNS将域名转换为IP地址，采用分级查询。\n\n域名层级：www.example.com. (根域->顶级域(.com)->二级域(example)->子域(www))\n\n递归查询流程：\n1. 浏览器DNS缓存(Chrome:chrome://net-internals/#dns)\n2. 操作系统DNS缓存(ipconfig /displaydns)\n3. hosts文件\n4. 本地DNS服务器(路由器/ISP)\n5. 根域名服务器(.) -> 返回.com的NS\n6. .com顶级域名服务器 -> 返回example.com的NS\n7. example.com权威DNS -> 返回IP\n8. 返回给浏览器\n\nDNS记录类型：\n- A：域名->IPv4\n- AAAA：域名->IPv6\n- CNAME：别名->域名(CDN常用)\n- MX：邮件服务器\n- TXT：文本记录(SPF/DKIM验证)\n- NS：DNS服务器\n\n优化：CDN智能DNS(按地理位置返回最近IP)、DNS预解析(link rel=\"dns-prefetch\")、HTTPDNS(绕过运营商DNS劫持)。",
+    "tags": [
+      "DNS",
+      "域名解析",
+      "CDN",
+      "A记录",
+      "CNAME"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "网络",
+    "question": "CDN 的工作原理和优势",
+    "answer": "CDN(Content Delivery Network)将内容缓存到全球边缘节点，用户就近访问。\n\n工作原理：\n1. 用户请求 static.example.com\n2. DNS解析到CDN智能调度系统\n3. 根据用户IP返回最近的边缘节点IP\n4. 边缘节点有缓存->直接返回；无缓存->回源(Origin)拉取->缓存->返回\n\n优势：\n- 降低延迟：就近访问(50ms vs 500ms)\n- 减轻源站压力：80%+的请求由CDN处理\n- 高可用：源站挂了CDN仍可返回缓存内容\n- DDoS防护：分散攻击流量\n\n缓存策略：\n- URL+Cache-Control头控制\n- 版本化URL(css/style.v123.css)\n- CDN刷新/Purge：主动清除缓存\n\n主流CDN：Cloudflare、AWS CloudFront、阿里云CDN、Vercel Edge Network。\n\n静态资源推送CDN + 动态请求直连源站 是标准架构。",
+    "tags": [
+      "CDN",
+      "缓存",
+      "边缘计算",
+      "Cloudflare",
+      "加速"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "网络",
+    "question": "什么是 gRPC？与 REST 的对比",
+    "answer": "gRPC是Google的高性能RPC框架，使用Protocol Buffers(protobuf)序列化，基于HTTP/2。\n\n核心概念：\n- .proto文件定义服务和方法\n- protoc编译器生成客户端/服务端代码\n- 支持4种通信模式：一元RPC、服务端流、客户端流、双向流\n\nvs REST：\n| 特性 | REST | gRPC |\n|------|------|------|\n| 协议 | HTTP/1.1 | HTTP/2 |\n| 数据格式 | JSON(文本) | Protobuf(二进制) |\n| 性能 | 较慢 | 快3-10x |\n| 代码生成 | 手动/Swagger | 自动生成 |\n| 浏览器支持 | 原生 | 需grpc-web |\n| API定义 | OpenAPI | .proto文件 |\n\n使用场景：微服务间通信(高性能)、移动端(省流量)、实时流处理。\n\n不适合：浏览器直接调用(需grpc-web或grpc-gateway转REST)、公开API(REST更通用)。",
+    "tags": [
+      "gRPC",
+      "Protobuf",
+      "RPC",
+      "HTTP/2",
+      "微服务"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "网络",
+    "question": "OAuth 2.0 授权流程详解（授权码模式）",
+    "answer": "OAuth 2.0是授权框架，让第三方应用在用户授权下访问资源，无需用户暴露密码。\n\n四种模式：\n1. 授权码模式(Authorization Code)：最安全，用于有后端的应用\n2. 隐式模式(Implicit)：已废弃，用于纯前端\n3. 密码模式(Password)：高度信任场景\n4. 客户端凭证(Client Credentials)：服务间通信\n\n授权码流程(最常用)：\n1. 用户点击第三方登录->跳转授权服务器(如Google)\n2. 用户登录并授权\n3. 授权服务器返回Authorization Code给前端\n4. 前端发Code给后端\n5. 后端用Code+ClientSecret向授权服务器换AccessToken+RefreshToken\n6. 后端用AccessToken调用资源服务器获取用户信息\n\nPKCE增强：为无ClientSecret的移动端/SPA设计，防止授权码拦截。\n\nOpenID Connect(OIDC)：OAuth 2.0之上增加身份认证层(id_token)。",
+    "tags": [
+      "OAuth2",
+      "授权码",
+      "PKCE",
+      "OIDC",
+      "SSO"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "数据库",
+    "question": "MySQL 的 MVCC 机制详解",
+    "answer": "MVCC(Multi-Version Concurrency Control)多版本并发控制，让读写不冲突，实现高并发。\n\nInnoDB实现：\n- 每行数据有两个隐藏列：trx_id(最近修改的事务ID)、roll_pointer(指向undo log旧版本)\n- ReadView：读视图，包含当前活跃事务列表\n- 快照读(Snapshot Read)：普通SELECT基于ReadView读到历史版本\n- 当前读(Current Read)：SELECT FOR UPDATE/UPDATE/DELETE读到最新版本并加锁\n\nREPEATABLE READ如何避免幻读：\n- 快照读：ReadView在事务开始时创建(避免不可重复读)\n- 间隙锁(Gap Lock)：当前读时锁定记录之间的间隙防止插入\n\nMVCC+行锁组合：读不用等待写(读历史版本)，写不用等待读。",
+    "tags": [
+      "MVCC",
+      "MySQL",
+      "InnoDB",
+      "ReadView",
+      "快照读"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "数据库",
+    "question": "Redis 的五大数据结构和底层实现",
+    "answer": "Redis有五大数据类型，每种有不同底层编码。\n\nString：GET/SET/INCR，底层int/embstr/raw(SDS)。场景：缓存/计数器/分布式锁。\nHash：HSET/HGET，底层ziplist/hashtable。场景：对象存储(用户信息)。\nList：LPUSH/RPOP，底层quicklist。场景：消息队列/时间线。\nSet：SADD/SINTER，底层intset/hashtable。场景：标签/共同好友。\nSorted Set：ZADD/ZRANGE，底层ziplist/skiplist+hashtable。场景：排行榜/延迟队列。\n\nSDS(Simple Dynamic String)：Redis自定义字符串，O(1)获取长度、预分配、二进制安全。\nSkiplist跳表：多层索引链表，O(logN)查找，实现简单且性能不弱于红黑树。\n\n高级数据结构：HyperLogLog(基数估算)、Bitmap(位图)、Geospatial(地理位置)、Streams(持久化消息队列)。",
+    "tags": [
+      "Redis",
+      "数据结构",
+      "Skiplist",
+      "SDS",
+      "缓存"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "数据库",
+    "question": "MySQL 主从复制和读写分离",
+    "answer": "主从复制(Replication)：主库写，从库复制数据用于读，提升读性能和可用性。\n\n复制原理(异步复制)：\n1. 主库写binlog(二进制日志)\n2. 从库IO线程拉取binlog写入relay log\n3. 从库SQL线程重放relay log\n\n复制模式：\n- 异步复制：主库不等从库确认(默认，可能丢数据)\n- 半同步复制：主库等至少一个从库写入relay log(减少丢数据)\n- 全同步复制：所有从库确认后才返回(性能最差)\n- 组复制(Group Replication/MGR)：Paxos协议，数据强一致\n\n读写分离实现：中间件层(ProxySQL/MyCat/ShardingSphere)、应用层(手动选择数据源)、ORM层(多数据源路由)。\n\n延迟问题：主写后立刻从读可能读不到。解决方案：强制走主库、延迟阈值告警、缓存补偿。",
+    "tags": [
+      "MySQL",
+      "主从复制",
+      "读写分离",
+      "binlog",
+      "ProxySQL"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "数据库",
+    "question": "Elasticsearch 的倒排索引原理和应用",
+    "answer": "Elasticsearch是分布式搜索和分析引擎，底层用Lucene的倒排索引。\n\n倒排索引(Inverted Index)：\n- 正排：文档ID到词列表\n- 倒排：词到文档ID列表(Posting List)\n- Term Dictionary(词项字典)+Term Index(词项索引,前缀树)加速查找\n\n核心概念：\nIndex(索引类似数据库)、Document(JSON记录)、Mapping(字段类型定义)、Shard(分片水平拆分)、Replica(副本高可用+提升搜索QPS)。\n\n搜索流程：\n1. 查询分发到所有分片\n2. 每个分片返回TopN文档\n3. 协调节点合并、排序、返回\n\n应用场景：全文搜索(电商/文档)、日志分析(ELK)、APM(应用性能监控)、搜索推荐。\n\n优化：合理设计Mapping(字段类型/分词器)、控制分片数量、使用别名管理索引、冷热分离。",
+    "tags": [
+      "Elasticsearch",
+      "倒排索引",
+      "搜索",
+      "ELK",
+      "分片"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "后端开发",
+    "question": "消息队列的作用和选型：Kafka vs RabbitMQ vs Redis Stream",
+    "answer": "消息队列是异步通信中间件，解耦、削峰、异步。\n\n主流选型对比：\n\nKafka：极高吞吐量(百万/秒)，磁盘顺序写持久化，Pull模式，适合大数据/日志/流处理。\nRabbitMQ：中等吞吐量(万/秒)，内存+磁盘，Push模式，灵活路由(exchange/binding/routing key)，适合业务消息/任务分发。\nRedis Stream：高吞吐量，内存+磁盘(RDB/AOF)，Pull或Push，适合已有Redis的轻量级消息场景。\n\n选择建议：\n- 大数据流处理、事件溯源 -> Kafka\n- 复杂业务路由、需要灵活路由 -> RabbitMQ\n- 已有Redis、轻量级消息 -> Redis Stream\n\n关键概念：Broker(中间件节点)、Topic/Queue、Consumer Group、Partition。\n消息可靠性：生产者确认、消费者ACK、持久化存储、死信队列(DLQ)。",
+    "tags": [
+      "消息队列",
+      "Kafka",
+      "RabbitMQ",
+      "Redis Stream",
+      "MQ"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "后端开发",
+    "question": "分布式事务解决方案：2PC/TCC/Saga/消息队列",
+    "answer": "分布式事务保证多个服务间的数据一致性。\n\n方案对比：\n\n1. 2PC(Two-Phase Commit)：协调者发起Prepare->所有参与者执行->所有参与者Commit。强一致但性能差、单点故障。XA协议实现。\n\n2. TCC(Try-Confirm-Cancel)：Try预留资源、Confirm确认提交、Cancel回滚释放。需业务代码实现Cancel逻辑。性能好但侵入性高。\n\n3. Saga：将长事务拆分为多个本地事务+补偿操作。编排式(协调器串行调用)和事件式(事件驱动流转)。适合长流程事务。\n\n4. 消息队列+本地消息表：发消息和本地操作在同一事务中，定时任务发送未发送的消息，下游做幂等。\n\n选型：强一致短流程->2PC；业务可补偿高性能->TCC；长流程最终一致->Saga；异步解耦->消息队列。",
+    "tags": [
+      "分布式事务",
+      "2PC",
+      "TCC",
+      "Saga",
+      "最终一致性"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "后端开发",
+    "question": "Nginx 反向代理和负载均衡配置",
+    "answer": "Nginx是高性能HTTP服务器，常用作反向代理和负载均衡。\n\n反向代理配置：\nlocation /api/ {\n    proxy_pass http://backend:8000/;\n    proxy_set_header Host $host;\n    proxy_set_header X-Real-IP $remote_addr;\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}\n\n负载均衡策略：\n- 轮询(默认)：upstream backend { server s1:8000; server s2:8000; }\n- 权重：server s1:8000 weight=3;\n- IP哈希：ip_hash; (同IP固定转发到同一服务器，解决Session问题)\n- 最少连接：least_conn; (优先分配给连接数少的)\n- 一致性哈希：hash $request_uri consistent; (缓存友好)\n\n常用功能：静态资源服务+缓存+限流(token bucket)+HTTPS终止+gzip压缩+健康检查。",
+    "tags": [
+      "Nginx",
+      "反向代理",
+      "负载均衡",
+      "upstream",
+      "限流"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "后端开发",
+    "question": "领域驱动设计(DDD)的核心概念",
+    "answer": "DDD(Domain-Driven Design)将业务领域作为软件设计的核心，让代码反映业务模型。\n\n核心概念：\n1. Entity(实体)：有唯一标识的对象，可变(如User:id不变,其他可变)\n2. Value Object(值对象)：无标识，属性决定相等(如Address/Money)\n3. Aggregate(聚合)：一组相关对象的集合，由聚合根(Aggregate Root)管理\n4. Repository(仓储)：聚合的持久化接口\n5. Domain Service(领域服务)：无状态的操作\n6. Domain Event(领域事件)：领域中发生的有意义事件\n\n战术模式：\n- Bounded Context(限界上下文)：不同上下文中同一概念含义不同(如订单的Product vs 库存的Product)\n- Context Map：上下文间关系(共享内核/防腐层/发布者-订阅者)\n\nvs CRUD：DDD适合复杂业务规则；简单CRUD用DDD是过度设计。\n\n分层：Interface(接口层)->Application(应用层)->Domain(领域层)->Infrastructure(基础设施层)。",
+    "tags": [
+      "DDD",
+      "领域驱动设计",
+      "聚合",
+      "限界上下文",
+      "Entity"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "工程化",
+    "question": "Vite 的原理和与 Webpack 的对比",
+    "answer": "Vite是新一代前端构建工具，开发体验极快。\n\n原理：\n- 开发模式：利用ESM(ES Modules)原生的import，按需编译，不打包。启动时只编译入口文件，访问模块时按需编译。\n- 生产模式：用Rollup打包，Tree Shaking+代码分割+Terser压缩。\n\n为什么快：\n- Webpack需要先打包所有模块再启动dev server(随着项目变大启动变慢)\n- Vite直接启动HTTP服务器，按需编译，启动秒级\n- esbuild(GO编写)预构建依赖，比babel/tsc快10-100x\n- HMR：模块级热更新，改变哪个文件只更新哪个\n\nvs Webpack：Vite开发快且生态逐渐成熟；Webpack生态最丰富插件/loader全面；新项目推荐Vite，遗留项目保持Webpack。\n\nVite 6+：Environment API、Rolldown(Rust版Rollup)进一步提升性能。",
+    "tags": [
+      "Vite",
+      "Webpack",
+      "ESM",
+      "esbuild",
+      "构建工具"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "工程化",
+    "question": "Monorepo 管理方案：pnpm workspace vs Turborepo vs Nx",
+    "answer": "Monorepo将多个项目/包放在一个仓库中管理。\n\n方案对比：\n1. pnpm workspace：最轻量，只需pnpm-workspace.yaml；高效的软链+硬链节约磁盘；无缓存优化，适合小型monorepo。\n2. Turborepo(Vercel)：增量构建(只构建变更的包)；远程缓存(团队共享构建缓存)；任务编排(定义依赖关系并行执行)；配置简单。\n3. Nx：功能最全，依赖图分析+增量构建+缓存+影响分析；插件系统(React/Angular/Nest/Next)；适合大型企业monorepo。\n\n选择：2-5个小包->pnpm workspace；中小型->Turborepo；大型企业(10+包)->Nx。Rush(微软)也值得了解。\n\n共享代码：packages/shared放公共配置/工具函数/类型定义。",
+    "tags": [
+      "Monorepo",
+      "Turborepo",
+      "Nx",
+      "pnpm",
+      "workspace"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "工程化",
+    "question": "前端埋点和数据上报方案",
+    "answer": "埋点追踪用户行为，用于产品分析和迭代。\n\n埋点类型：\n1. 代码埋点：在代码中手动调用track()，最精确但工作量大\n2. 可视化埋点：运营人员在界面上圈选元素配置埋点\n3. 全埋点(无埋点)：自动采集所有点击/页面浏览，需后端配置筛选\n\n上报方案：\n- 实时上报：每次事件立即发送(重要事件)\n- 批量上报：攒到一定数量或时间间隔后批量发送(节省请求)\n- 离线上报：本地缓存，联网时上报\n\n技术实现：\n- sendBeacon：页面卸载时可靠发送(不阻塞页面)\n- img.src = URL + params：简单GET上报(跨域友好)\n- fetch/xhr：POST上报大数据量\n- requestIdleCallback：空闲时批量上报\n\n数据格式设计：{event,page,target,timestamp,userId,sessionId,extra}。隐私合规：GDPR/个保法要求用户知情并同意，数据脱敏处理。",
+    "tags": [
+      "埋点",
+      "数据上报",
+      "sendBeacon",
+      "分析",
+      "隐私"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "工程化",
+    "question": "微前端（Micro Frontend）的架构和方案",
+    "answer": "微前端将前端应用拆分为独立开发、部署的微应用，类似后端微服务。\n\n核心价值：独立部署(不同团队独立发布)、技术栈无关(React/Vue/Angular混合)、增量升级(逐步迁移旧项目)、代码隔离(避免全局污染)。\n\n主流方案：\n1. qiankun(阿里)：基于single-spa，JS沙箱+样式隔离\n2. Module Federation(Webpack 5)：运行时加载远程模块，共享依赖\n3. Micro-app(京东)：Web Component思想，侵入性低\n4. EMP：基于Webpack 5 Module Federation\n5. Iframe：天然隔离但体验差(URL不同步/通信麻烦)\n\n关键挑战：CSS隔离(Shadow DOM/CSS Modules)、JS隔离(Sandbox代理window)、通信(CustomEvent/共享Store/URL)、公共依赖(共享react避免加载多份)。\n\n选择：不是所有项目都需微前端，多团队多技术栈才值得。",
+    "tags": [
+      "微前端",
+      "qiankun",
+      "Module Federation",
+      "Micro Frontend"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "浏览器",
+    "question": "从输入 URL 到页面渲染的完整过程",
+    "answer": "这是前端面试必考题，考察知识广度和深度。\n\n1. URL 解析：判断是搜索还是网址，补全协议\n2. DNS 查询（逐级缓存）：浏览器 DNS 缓存 → OS 缓存 → 路由器缓存 → ISP DNS 服务器\n3. TCP 三次握手：SYN → SYN-ACK → ACK；HTTPS 额外 TLS 握手\n4. 发送 HTTP 请求：请求行 + 请求头 + 请求体\n5. 服务器处理并返回响应\n6. 浏览器解析渲染：\n   - 解析 HTML → DOM 树\n   - 解析 CSS → CSSOM 树（CSS 阻塞渲染）\n   - 遇到 script 标签：阻塞 DOM 解析（除非 async/defer）\n   - DOM + CSSOM → Render Tree\n   - Layout（布局/重排）：计算每个元素的位置和大小\n   - Paint（绘制）：绘制像素\n   - Composite（合成）：分层合并显示\n7. 四次挥手关闭 TCP 连接\n\n关键优化点：DNS 预解析、CSS 放 head、JS 放底部、async vs defer、关键渲染路径最小化。",
+    "tags": [
+      "URL渲染",
+      "DNS",
+      "TCP",
+      "渲染流程",
+      "关键渲染路径",
+      "CRP"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "浏览器",
+    "question": "浏览器的多进程架构和渲染进程中的多线程",
+    "answer": "现代浏览器（Chrome/Edge）采用多进程架构。\n\n主要进程：\n1. 浏览器主进程：唯一，负责 UI、管理进程创建销毁、网络请求、存储管理\n2. GPU 进程：处理 GPU 任务（CSS 3D、WebGL、视频解码）\n3. 网络进程：负责网络请求\n4. 渲染进程：每个标签页一个（站点隔离），负责页面渲染、脚本执行、事件处理，沙箱隔离\n5. 插件进程：每个插件一个进程\n\n渲染进程中的多线程：\n- GUI 渲染线程：解析 HTML/CSS，构建 Render Tree，Layout，Paint\n- JS 引擎线程：执行 JavaScript（与 GUI 线程互斥 → JS 阻塞渲染）\n- 事件触发线程：管理事件循环的宏任务队列\n- 定时器线程：管理 setTimeout/setInterval\n- 异步 HTTP 请求线程：处理 XHR/fetch\n\n为什么 JS 是单线程：JS 最初设计用于操作 DOM，多线程操作 DOM 会导致复杂的同步问题。虽然单线程但通过事件循环实现异步。\n\n为什么 GUI 和 JS 互斥：JS 可以操作 DOM，如果在渲染过程中修改会导致不一致。因此 JS 执行时 GUI 暂停，这也是为什么 CSS 放 head、JS 放底部的原因。",
+    "tags": [
+      "浏览器",
+      "多进程",
+      "渲染进程",
+      "GUI线程",
+      "JS引擎",
+      "沙箱"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "浏览器",
+    "question": "重排（Reflow）和重绘（Repaint）的区别及优化策略",
+    "answer": "浏览器渲染流水线：DOM + CSSOM → Render Tree → Layout → Paint → Composite\n\n重排（Reflow）：\n- 元素的几何属性（位置、尺寸）变化，浏览器重新计算布局\n- 一定会触发重绘，成本高\n- 触发操作：增删 DOM、改变尺寸、改变窗口大小、读取 offsetTop/scrollTop 等属性、修改字体\n\n重绘（Repaint）：\n- 元素的视觉属性（颜色、背景、阴影）变化，不改变布局，成本相对低\n- 触发操作：color、background-color、box-shadow、visibility、outline\n\n优化策略：\n1. 批量修改 DOM：使用 documentFragment、先 display:none 再修改、使用 cloneNode\n2. 避免强制同步布局：不要混合读写样式属性，先批量读再批量写，requestAnimationFrame 中统一更新\n3. CSS 优化：使用 transform/opacity 实现动画（只触发 Composite，不触发 Layout/Paint），使用 will-change 提示浏览器创建独立图层，动画元素脱离文档流\n4. 减少重排范围：使用 contain 属性限制重排范围\n5. 使用 CSS Triggers 网站查询各属性的触发成本",
+    "tags": [
+      "重排",
+      "重绘",
+      "回流",
+      "Layout",
+      "Paint",
+      "Composite",
+      "性能优化"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "浏览器",
+    "question": "浏览器存储方案对比：cookie、localStorage、sessionStorage、IndexedDB",
+    "answer": "Cookie：~4KB，可设置过期时间，每次请求自动携带（增加请求体积），主要用于身份认证。属性：httpOnly（防 XSS）、Secure（仅 HTTPS）、SameSite（防 CSRF）。\n\nlocalStorage：~5MB，永久存储（不手动清除不会过期），同步 API（大操作阻塞主线程），同源共享，适合用户偏好设置/主题。\n\nsessionStorage：~5MB，标签页关闭即清除，不同标签页（即使是同源）不共享，适合临时状态（如表单草稿、多步骤向导）。API 与 localStorage 相同。\n\nIndexedDB：无上限（需用户授权），NoSQL 数据库，支持事务/索引/游标，异步 API，适合大量结构化数据（离线应用、缓存文件）。常用封装库：idb、Dexie.js。\n\n选择建议：认证用 httpOnly Cookie，简单配置用 localStorage，临时状态用 sessionStorage，大量数据用 IndexedDB。\n\n新趋势：CHIPS（分区 Cookie）、Storage Buckets。",
+    "tags": [
+      "Cookie",
+      "localStorage",
+      "sessionStorage",
+      "IndexedDB",
+      "浏览器存储"
+    ],
+    "difficulty": "初级"
+  },
+  {
+    "category": "性能优化",
+    "question": "前端性能指标：FP、FCP、LCP、TTI、CLS 详解",
+    "answer": "Google Web Vitals 定义了核心性能指标：\n\nFP（First Paint）：首次绘制任何像素的时间点。\n\nFCP（First Contentful Paint）：首次绘制任何内容（文字/图片/Canvas）的时间，衡量用户看到第一个内容的速度。\n\nLCP（Largest Contentful Paint）：最大内容绘制时间，Core Web Vital 之一。测量视口内最大的图片/文本块/视频的渲染时间。Google 建议 LCP < 2.5 秒。优化：预加载关键图片、使用 CDN、压缩资源、SSR。\n\nFID（First Input Delay）：首次输入延迟，测量用户首次交互到浏览器响应的时间。Google 建议 FID < 100ms。优化：代码分割、减少 JS 执行时间、Web Worker。\n\nINP（Interaction to Next Paint）：FID 的替代指标（2024 年 3 月起成为 Core Web Vital），衡量整个页面生命周期内的交互延迟。INP < 200ms。\n\nTTI（Time to Interactive）：页面完全可交互的时间，要求 FCP 已完成、无长任务（>50ms）。\n\nTBT（Total Blocking Time）：FCP 到 TTI 之间，主线程被长任务阻塞的总时间。\n\nCLS（Cumulative Layout Shift）：累积布局偏移，Core Web Vital 之一。测量页面生命周期内所有意外布局偏移的总和。Google 建议 CLS < 0.1。优化：设置图片/视频/广告位的宽高、避免在现有内容上方插入内容、使用 transform 动画而不是修改 top/left。\n\n测量工具：Lighthouse、PageSpeed Insights、Web Vitals 库、Chrome DevTools Performance 面板、CrUX（Chrome User Experience Report）。",
+    "tags": [
+      "性能指标",
+      "LCP",
+      "FID",
+      "INP",
+      "CLS",
+      "Core Web Vitals",
+      "Web Vitals"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "性能优化",
+    "question": "虚拟列表（Virtual List）的实现原理和性能分析",
+    "answer": "虚拟列表用于渲染大量数据时保持高性能，只渲染可视区域内的元素。\n\n核心原理：\n1. 计算可视区域可容纳的元素数量（visibleCount = containerHeight / itemHeight）\n2. 只渲染可视区域内及前后少量缓冲的元素\n3. 通过 transform: translateY(offset) 将元素定位到正确位置\n4. 通过占位容器撑开总高度（totalHeight = totalCount * itemHeight）\n\n实现步骤：\n1. 监听滚动事件（或 IntersectionObserver）\n2. 计算 startIndex = Math.floor(scrollTop / itemHeight)\n3. 计算 endIndex = startIndex + visibleCount + bufferCount\n4. 渲染 [startIndex, endIndex] 范围的元素\n5. 偏移量 = startIndex * itemHeight\n\n性能关键：滚动事件节流（requestAnimationFrame）；使用 transform 而非 top 实现偏移（避免重排）；每个列表项固定高度最简单；动态高度需要维护每项的高度缓存，通过二分查找确定 startIndex。\n\nReact 方案：react-window（轻量）、react-virtualized（功能全）、@tanstack/react-virtual（Headless 方案，更灵活）。\n\n常见问题：快速滚动时的白屏 → 增大缓冲区；动态高度不准确 → 用 ResizeObserver 测量实际高度并更新缓存。",
+    "tags": [
+      "虚拟列表",
+      "性能优化",
+      "滚动",
+      "大列表",
+      "Virtual List",
+      "react-window"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "性能优化",
+    "question": "图片懒加载的实现：IntersectionObserver vs loading=lazy",
+    "answer": "图片懒加载可以显著减少首屏加载时间和带宽消耗。\n\nIntersectionObserver 方案（推荐）：\nconst observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      const img = entry.target;\n      img.src = img.dataset.src;\n      observer.unobserve(img);\n    }\n  });\n}, { rootMargin: '100px' }); // 提前 100px 开始加载\n\n优势：浏览器原生 API，性能好；不随滚动频率触发；自动处理元素可见性计算；rootMargin 可预加载。\n\nscroll 监听方案（传统）：需要手动节流，即使不可见也会执行，getBoundingClientRect 可能触发强制重排。\n\n现代替代方案：\n1. 浏览器原生 loading=\"lazy\"：<img src=\"image.jpg\" loading=\"lazy\" />。兼容性好（Chrome 77+、Safari 15.4+），最简单无需 JS，无法控制提前加载距离。\n2. content-visibility: auto（CSS）：浏览器自动跳过不可见元素的渲染，配合 contain-intrinsic-size 防止滚动条跳动。\n3. decoding=\"async\"：异步解码图片，不阻塞主线程。\n\n最佳实践：loading=\"lazy\" + decoding=\"async\" 覆盖大部分场景，需要提前加载控制的用 IntersectionObserver，复杂列表用虚拟滚动。",
+    "tags": [
+      "懒加载",
+      "IntersectionObserver",
+      "loading=lazy",
+      "content-visibility",
+      "性能优化"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "AI应用开发",
+    "question": "SSE（Server-Sent Events）vs WebSocket：为什么 AI 应用多用 SSE？",
+    "answer": "SSE 和 WebSocket 都用于服务端推送，但设计理念不同。\n\nSSE 特点：单向通信（服务器→客户端）；基于 HTTP 协议，天然支持 HTTP/2 多路复用；自动重连（浏览器内置 reconnect 机制 + Last-Event-ID）；文本格式（data: ...）；EventSource API 简单易用；支持自定义事件类型。\n\nWebSocket 特点：全双工通信；独立协议（ws:// / wss://），需要 HTTP 升级握手；二进制帧支持；需要自己处理重连逻辑；连接状态需要心跳维持。\n\nChatGPT 等 AI 应用选择 SSE 的原因：\n1. AI 对话主要是服务端单向流式输出，不需要客户端频繁推数据\n2. SSE 部署简单——复用 HTTP 基础设施（Nginx/CDN/负载均衡器），无需特殊配置\n3. HTTP/2 多路复用使单连接多流式传输效率高\n4. 自动重连 + Last-Event-ID 天然支持断线续传\n5. 防火墙友好——有些企业网络会封锁 WebSocket\n\n实现要点：fetch + ReadableStream 读取流式数据；AbortController 控制取消；处理重连和错误恢复。",
+    "tags": [
+      "SSE",
+      "WebSocket",
+      "ChatGPT",
+      "流式输出",
+      "EventSource",
+      "ReadableStream"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "AI应用开发",
+    "question": "RAG（检索增强生成）的完整流程和优化策略",
+    "answer": "RAG 让 LLM 基于外部知识库回答问题，减少幻觉。\n\n核心流程：\n1. 文档加载（Document Loader）：加载 PDF/网页/数据库等文档\n2. 文本切分（Text Splitter）：按字符/句子/段落拆分，Chunk Size 和 Chunk Overlap 是关键参数（典型 512-1024 token chunk + 10-20% 重叠），语义切分 > 固定长度切分\n3. 向量化（Embedding）：用 Embedding 模型将文本转为语义向量\n4. 存入向量数据库（Vector Store）：Pinecone、Milvus、Chroma、Qdrant、FAISS\n5. 检索（Retrieval）：用户问题向量化 → 向量数据库相似度搜索 → 返回 Top-K 文档片断\n6. 增强生成：将检索到的文档片断拼入 Prompt 作为上下文，LLM 基于上下文回答问题\n\n高级优化技巧：\n- HyDE（Hypothetical Document Embeddings）：先生成假设答案再用它检索\n- Rerank：用更精准的模型对检索结果重新排序\n- Self-Query：LLM 将自然语言转为结构化查询\n- Multi-hop QA：多步推理检索\n- Graph RAG：用知识图谱取代向量相似度搜索\n- Small-to-Big：先检索小 chunk 定位，再返回更大的上下文\n\n评估指标：命中率（Hit Rate）、MRR（Mean Reciprocal Rank）、忠实度。",
+    "tags": [
+      "RAG",
+      "Embedding",
+      "向量数据库",
+      "LLM",
+      "检索增强生成",
+      "Chunk"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "AI Agent开发",
+    "question": "MCP（Model Context Protocol）协议原理和应用",
+    "answer": "MCP（Model Context Protocol）是 Anthropic 推出的 AI Agent 与工具/数据源之间的标准协议，类似\"AI 的 USB-C 接口\"。\n\n核心架构：\n- MCP Host：AI 应用（Claude Desktop、IDE、自定义 App）\n- MCP Client：运行在 Host 中，与 Server 通信\n- MCP Server：暴露工具/数据源的服务\n\n三种传输方式：\n1. stdio：Server 作为子进程运行，通过标准输入输出通信（本地开发最常用）\n2. HTTP + SSE：远程 Server，HTTP POST 发送请求，SSE 接收响应\n3. WebSocket：全双工实时通信\n\nServer 提供的三种能力：\n1. Tools（工具）：Agent 可调用的函数，类似 Function Calling。每个工具定义 name/description/inputSchema\n2. Resources（资源）：Agent 可读取的数据（文件、数据库记录、API 响应），通过 URI 标识\n3. Prompts（提示模板）：预定义的提示词模板\n\n为什么重要：\n- 标准化：不同 AI 应用使用相同的接口连接工具\n- 解耦：工具开发者只需实现 MCP Server，所有支持 MCP 的 AI 应用都能使用\n- 安全：工具在独立进程中运行，权限可控\n- 生态：类似 npm 的工具市场\n\n开发 MCP Server：使用 @anthropic-ai/mcp SDK（Node.js）或 mcp Python SDK，定义 tools/resources/prompts，运行服务即可。",
+    "tags": [
+      "MCP",
+      "Model Context Protocol",
+      "Agent",
+      "工具调用",
+      "Anthropic"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "AI Agent开发",
+    "question": "AI Agent 的安全问题和防护策略",
+    "answer": "AI Agent 自主执行操作（调用 API、执行代码、访问数据库）带来了新的安全挑战。\n\n主要威胁：\n\n1. Prompt Injection（提示注入）：\n   - 攻击者通过输入恶意指令覆盖 Agent 的系统提示\n   - 间接注入：恶意内容存在于 Agent 访问的网页/文件中\n   - 防御：用户输入与系统提示分离、特殊分隔符标记、输入验证\n\n2. 工具滥用：\n   - Agent 被诱导执行危险操作（删除文件、发送敏感数据）\n   - 防御：权限最小化（只给必需的 API 权限）、操作确认（重要操作需人类审批）、操作审计日志\n\n3. 数据泄露：\n   - Agent 将敏感信息通过工具调用发送到外部\n   - 防御：数据脱敏、输出过滤、不将敏感数据放入 Agent 上下文\n\n4. 代码执行安全：\n   - Agent 生成并执行代码可能包含恶意逻辑\n   - 防御：沙箱执行（Docker 容器）、代码审查、资源限制（CPU/内存/网络/时间）\n\n5. 幻觉导致误操作：\n   - Agent 基于错误理解执行操作\n   - 防御：关键操作二次确认、操作结果验证、Human-in-the-Loop\n\n6. 无限循环和资源耗尽：\n   - Agent 陷入思考-行动循环无法退出\n   - 防御：设置最大步数限制、Token 预算、超时机制",
+    "tags": [
+      "AI Agent",
+      "安全",
+      "Prompt Injection",
+      "沙箱",
+      "Human-in-the-Loop"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "手写 Promise.all、Promise.race、Promise.allSettled、Promise.any",
+    "answer": "Promise 静态方法是手写高频题。\n\nPromise.all：全部成功才成功，一个失败就失败。\nfunction promiseAll(promises) {\n  return new Promise((resolve, reject) => {\n    if (!promises.length) return resolve([]);\n    const results = [];\n    let count = 0;\n    promises.forEach((p, i) => {\n      Promise.resolve(p).then(val => {\n        results[i] = val;\n        count++;\n        if (count === promises.length) resolve(results);\n      }, reject);\n    });\n  });\n}\n\nPromise.race：第一个完成的决定结果。\nfunction promiseRace(promises) {\n  return new Promise((resolve, reject) => {\n    promises.forEach(p => Promise.resolve(p).then(resolve, reject));\n  });\n}\n\nPromise.allSettled：等全部完成，不论成功失败。\nfunction promiseAllSettled(promises) {\n  return new Promise((resolve) => {\n    const results = [];\n    let count = 0;\n    promises.forEach((p, i) => {\n      Promise.resolve(p).then(\n        value => { results[i] = { status: 'fulfilled', value }; },\n        reason => { results[i] = { status: 'rejected', reason }; }\n      ).finally(() => {\n        count++;\n        if (count === promises.length) resolve(results);\n      });\n    });\n  });\n}\n\nPromise.any：第一个成功就成功，全部失败才失败（AggregateError）。\nfunction promiseAny(promises) {\n  return new Promise((resolve, reject) => {\n    const errors = [];\n    let count = 0;\n    promises.forEach((p, i) => {\n      Promise.resolve(p).then(resolve, err => {\n        errors[i] = err;\n        count++;\n        if (count === promises.length) reject(new AggregateError(errors, 'All promises were rejected'));\n      });\n    });\n  });\n}\n\n关键点：注意数组空判断；用 Promise.resolve 包装输入（兼容非 Promise 值）；结果保持顺序（用索引赋值而非 push）。",
+    "tags": [
+      "Promise.all",
+      "Promise.race",
+      "Promise.allSettled",
+      "Promise.any",
+      "手写代码"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "手写 new 操作符的实现",
+    "answer": "new 操作符的执行过程：\n\nfunction myNew(constructor, ...args) {\n  // 1. 创建一个新对象，原型指向构造函数的 prototype\n  const obj = Object.create(constructor.prototype);\n  \n  // 2. 执行构造函数，绑定 this\n  const result = constructor.apply(obj, args);\n  \n  // 3. 如果构造函数返回了对象，则返回该对象；否则返回新创建的对象\n  return result instanceof Object ? result : obj;\n}\n\n使用示例：\nfunction Person(name, age) {\n  this.name = name;\n  this.age = age;\n}\nconst p = myNew(Person, 'Alice', 25);\n// p.name === 'Alice', p instanceof Person === true\n\nnew 做了什么：\n1. 创建一个空对象\n2. 将该对象的 __proto__ 指向构造函数的 prototype\n3. 将构造函数的 this 绑定到该对象\n4. 执行构造函数中的代码\n5. 如果构造函数返回引用类型，则返回该引用类型；否则返回新创建的对象\n\n注意事项：\n- 箭头函数不能作为构造函数（没有 prototype）\n- 构造函数显式返回基本类型会被忽略\n- Object.create vs {} + Object.setPrototypeOf：前者一次完成，性能更好",
+    "tags": [
+      "new",
+      "构造函数",
+      "手写代码",
+      "Object.create",
+      "prototype"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "JavaScript",
+    "question": "实现一个 EventEmitter（发布订阅模式）",
+    "answer": "发布订阅模式是 JS 中重要的设计模式，Node.js EventEmitter 的核心。\n\nclass EventEmitter {\n  constructor() {\n    this.events = {};\n  }\n  \n  on(event, listener) {\n    if (!this.events[event]) this.events[event] = [];\n    this.events[event].push(listener);\n    return this; // 支持链式调用\n  }\n  \n  off(event, listener) {\n    if (!this.events[event]) return this;\n    this.events[event] = this.events[event].filter(fn => fn !== listener);\n    return this;\n  }\n  \n  once(event, listener) {\n    const wrapper = (...args) => {\n      listener.apply(this, args);\n      this.off(event, wrapper);\n    };\n    return this.on(event, wrapper);\n  }\n  \n  emit(event, ...args) {\n    if (!this.events[event]) return false;\n    this.events[event].forEach(fn => fn.apply(this, args));\n    return true;\n  }\n  \n  listeners(event) {\n    return this.events[event] || [];\n  }\n  \n  removeAllListeners(event) {\n    delete this.events[event];\n    return this;\n  }\n}\n\n应用场景：\n- DOM 事件系统\n- Vue 的 EventBus（Vue2 中用 new Vue() 作为事件总线）\n- Node.js EventEmitter\n- React 组件通信（不推荐，用状态管理更好）\n- 微前端应用间通信\n\nvs Observer 模式：发布订阅有事件中心（解耦），观察者模式是 Subject 直接通知 Observer（耦合较高）。",
+    "tags": [
+      "EventEmitter",
+      "发布订阅",
+      "设计模式",
+      "手写代码",
+      "事件"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "算法与数据结构",
+    "question": "大数相加（字符串加法）",
+    "answer": "JS 的 Number 类型最大安全整数为 2^53-1（约 9007199254740991），超过此范围的整数计算会丢失精度。大数相加用字符串模拟。\n\nfunction addStrings(num1, num2) {\n  let i = num1.length - 1;\n  let j = num2.length - 1;\n  let carry = 0;\n  const result = [];\n  \n  while (i >= 0 || j >= 0 || carry > 0) {\n    const n1 = i >= 0 ? +num1[i] : 0;\n    const n2 = j >= 0 ? +num2[j] : 0;\n    const sum = n1 + n2 + carry;\n    result.push(sum % 10);\n    carry = Math.floor(sum / 10);\n    i--;\n    j--;\n  }\n  \n  return result.reverse().join('');\n}\n\nBigInt（ES2020）：\nconst result = BigInt('9007199254740992') + BigInt('1');\n// 9007199254740993n\n// 注意：BigInt 不能与 Number 直接运算，不能用 Math 方法\n\n延伸：大数相乘、大数相减 也是类似思路（模拟竖式计算）。\n\n面试手写要点：从末位开始逐位相加；用 carry 记录进位；处理最后仍有进位的情况；字符串转数字用 +char 或 charCodeAt。",
+    "tags": [
+      "大数相加",
+      "BigInt",
+      "字符串",
+      "精度",
+      "算法"
+    ],
+    "difficulty": "中级"
+  },
+  {
+    "category": "后端开发",
+    "question": "Spring Bean 的生命周期和循环依赖解决（三级缓存）",
+    "answer": "Spring Bean 生命周期（简化版）：\n1. 实例化（Instantiation）：通过反射创建 Bean 实例\n2. 属性赋值（Populate）：依赖注入（@Autowired、setter）\n3. 初始化（Initialization）：@PostConstruct、InitializingBean.afterPropertiesSet、init-method\n4. 使用（In Use）：Bean 就绪可使用\n5. 销毁（Destruction）：@PreDestroy、DisposableBean.destroy、destroy-method\n\n循环依赖解决——三级缓存：\n- 一级缓存（singletonObjects）：完全初始化好的单例 Bean\n- 二级缓存（earlySingletonObjects）：早期引用（已实例化但未完成属性注入）\n- 三级缓存（singletonFactories）：ObjectFactory，可生成 Bean 的早期引用\n\n解决流程（A ↔ B 循环依赖）：\n1. 创建 A → 实例化 → 将 A 的 ObjectFactory 放入三级缓存\n2. A 依赖注入 B → 发现 B 不存在 → 创建 B\n3. B 实例化 → B 依赖注入 A → 从三级缓存获取 A 的早期引用 → 放入二级缓存\n4. B 初始化完成 → 放入一级缓存\n5. A 使用 B 完成初始化 → 放入一级缓存\n\n为什么需要三级缓存：\n- AOP 代理对象与原始对象不同，需要 ObjectFactory 在获取早期引用时决定返回代理还是原始对象\n- 只用两级缓存无法处理 AOP 场景\n\n构造器注入无法解决循环依赖：实例化阶段就需要依赖，此时还没有早期引用。解决方案：改用 @Lazy 或 setter 注入。",
+    "tags": [
+      "Spring",
+      "Bean生命周期",
+      "循环依赖",
+      "三级缓存",
+      "AOP"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "后端开发",
+    "question": "JVM 垃圾回收器：CMS 和 G1 的原理对比",
+    "answer": "CMS（Concurrent Mark Sweep）旨在低延迟，G1（Garbage First）旨在可预测的暂停时间。\n\nCMS 流程：\n1. 初始标记（STW）：标记 GC Roots 直接关联的对象（快）\n2. 并发标记：与用户线程并发，遍历对象图（主要耗时阶段）\n3. 重新标记（STW）：修正并发标记期间变化的引用\n4. 并发清除：并发清理垃圾\n\nCMS 缺点：\n- 标记-清除算法产生内存碎片（可能触发 Full GC 改为 Serial 收集器）\n- 无法处理浮动垃圾（并发标记期间产生的垃圾）\n- 对 CPU 资源敏感\n\nG1 流程：\n- 将堆划分为大小相等的 Region（1-32MB）\n- 通过 Remembered Set 记录跨 Region 引用\n\n回收周期：\n1. 初始标记（STW，与 Young GC 一起）\n2. 根区域扫描（并发）\n3. 并发标记\n4. 重新标记（STW）\n5. 清理（STW，仅回收空 Region）\n6. 混合回收（Mixed GC）：回收 Young + 部分 Old Region（G1 核心优势）\n\nG1 优势：\n- 可预测的暂停时间（-XX:MaxGCPauseMillis 参数）\n- 避免全堆扫描\n- 内存整理（标记-整理 + 复制算法）\n\n选型：\n- JDK 9+ 默认 G1\n- 大堆（>4G）+ 低延迟 → G1\n- 小堆 + 低延迟 → CMS（但已废弃）\n- 超低延迟（<10ms）→ ZGC / Shenandoah（JDK 11+）",
+    "tags": [
+      "JVM",
+      "GC",
+      "CMS",
+      "G1",
+      "垃圾回收",
+      "STW"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "网络",
+    "question": "TCP 流量控制和拥塞控制的区别",
+    "answer": "流量控制（Flow Control）和拥塞控制（Congestion Control）是 TCP 的两个重要机制，目标不同。\n\n流量控制：防止发送方发送太快导致接收方缓冲区溢出。\n- 实现：滑动窗口，接收方在 ACK 中告知 rwnd（接收窗口大小）\n- 发送方发送的数据量不超过 rwnd\n- 如果 rwnd = 0，发送方停止发送，定期发送窗口探测报文\n- 是端到端的控制\n\n拥塞控制：防止过多数据注入网络造成网络拥塞。\n- 是全局性的控制（涉及所有主机和路由器）\n- 四种算法：\n  1. 慢启动（Slow Start）：cwnd 从 1 开始指数增长（每 RTT 翻倍），直到达到 ssthresh\n  2. 拥塞避免（Congestion Avoidance）：超过 ssthresh 后 cwnd 线性增长（每 RTT +1）\n  3. 快重传（Fast Retransmit）：收到 3 个重复 ACK 立即重传，不等待超时\n  4. 快恢复（Fast Recovery）：快重传后不降到 1，而是降到 ssthresh 的一半，直接进入拥塞避免\n\n区别：\n| | 流量控制 | 拥塞控制 |\n|---|---------|----------|\n| 目标 | 保护接收方 | 保护网络 |\n| 控制变量 | rwnd（接收方决定） | cwnd（发送方推断） |\n| 范围 | 端到端 | 全局 |\n| 发送窗口 | min(rwnd, cwnd) = 实际发送窗口 | |\n\n面试重点：两个机制共同决定了 TCP 的发送速率（取两者的较小值）。",
+    "tags": [
+      "TCP",
+      "流量控制",
+      "拥塞控制",
+      "滑动窗口",
+      "慢启动",
+      "快重传"
+    ],
+    "difficulty": "高级"
+  },
+  {
+    "category": "网络",
+    "question": "DNS 解析的完整过程",
+    "answer": "DNS（Domain Name System）将域名解析为 IP 地址。\n\n解析顺序（逐级缓存）：\n1. 浏览器 DNS 缓存（chrome://net-internals/#dns）\n2. 操作系统 DNS 缓存（hosts 文件，Windows: C:\\Windows\\System32\\drivers\\etc\\hosts）\n3. 路由器 DNS 缓存\n4. ISP 的 DNS 服务器（递归查询）\n\nDNS 查询过程（ISP DNS 从根开始迭代查询）：\n1. 询问根域名服务器（.）：\"www.example.com 在哪？\"→ 返回 .com 顶级域名服务器地址\n2. 询问 .com 顶级域名服务器：\"example.com 在哪？\"→ 返回 example.com 权威 DNS 服务器地址\n3. 询问 example.com 权威 DNS：\"www.example.com 的 IP 是什么？\"→ 返回 IP\n\nDNS 记录类型：\n- A：域名 → IPv4\n- AAAA：域名 → IPv6\n- CNAME：域名 → 另一个域名（别名，如 www → 主域名）\n- MX：邮件服务器\n- NS：该域名的权威 DNS 服务器\n- TXT：文本记录（常用于域名验证、SPF 防垃圾邮件）\n\nDNS 优化：\n- DNS 预解析：<link rel=\"dns-prefetch\" href=\"//api.example.com\">\n- DNS 预连接：<link rel=\"preconnect\" href=\"https://api.example.com\">\n- 减少域名数量（HTTP/2 多路复用不再需要域名分片）\n- 使用 CDN（就近解析）\n- DNS over HTTPS（DoH）/ DNS over TLS（DoT）提高安全性和隐私",
+    "tags": [
+      "DNS",
+      "域名解析",
+      "A记录",
+      "CNAME",
+      "DNS预解析",
+      "CDN"
+    ],
+    "difficulty": "中级"
+  }
+]
